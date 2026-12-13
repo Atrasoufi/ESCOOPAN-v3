@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #050811;
+    color: #f1f5f9;
+  }
+
+  body {
+    font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #050811;
+    letter-spacing: 0;
+  }
+}
+
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-glow {
+  from {
+    --glow-angle: 0deg;
+  }
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+    opacity: 0.65;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(130%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(-160%) skewX(-22deg);
+  }
+}
+
+@keyframes blueprint-pan {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 64px 64px, 16px 16px;
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(245, 158, 11, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+  animation: blueprint-pan 40s linear infinite;
+}
+
+.glass-surface {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glow-card-shell {
+  position: relative;
+  border-radius: 1.25rem;
+  isolation: isolate;
+}
+
+.glow-card-border {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    rgba(245, 158, 11, 0.95) 0deg,
+    rgba(234, 88, 12, 0.9) 70deg,
+    rgba(15, 23, 42, 0.25) 140deg,
+    rgba(6, 182, 212, 0.95) 215deg,
+    rgba(56, 189, 248, 0.9) 275deg,
+    rgba(15, 23, 42, 0.25) 320deg,
+    rgba(245, 158, 11, 0.95) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glow-card-ambient {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle),
+    rgba(245, 158, 11, 0.34),
+    rgba(234, 88, 12, 0.24),
+    rgba(6, 182, 212, 0.32),
+    rgba(56, 189, 248, 0.24),
+    rgba(245, 158, 11, 0.34)
+  );
+  filter: blur(18px);
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-card-shell:hover .glow-card-border,
+.glow-card-shell:focus-within .glow-card-border,
+.glow-card-shell[data-active="true"] .glow-card-border {
+  opacity: 1;
+  animation: spin-glow 4s linear infinite;
+}
+
+.glow-card-shell:hover .glow-card-ambient,
+.glow-card-shell:focus-within .glow-card-ambient,
+.glow-card-shell[data-active="true"] .glow-card-ambient {
+  opacity: 0.72;
+  animation: spin-glow 4s linear infinite;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(150%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmer-sweep 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 6.4s ease-in-out infinite;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 12s ease-in-out infinite;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050811;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-grid,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-ambient-drift,
+  .glow-card-shell:hover .glow-card-border,
+  .glow-card-shell:hover .glow-card-ambient {
+    animation: none !important;
+  }
+}
