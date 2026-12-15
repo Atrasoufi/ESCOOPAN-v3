@@ -1,191 +1,97 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { MaterialFilterId, Product, ProductCategoryId, PRODUCTS } from './data/products';
-import {
-  addQuoteItem,
-  getTotalQuoteUnits,
-  QuoteItem,
-  removeQuoteItem,
-  updateQuoteItemQty,
-} from './utils/catalog';
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
+import { AboutSection } from './components/AboutSection';
 import { AdvantagesSection } from './components/AdvantagesSection';
 import { CatalogSection } from './components/CatalogSection';
-import { AboutSection } from './components/AboutSection';
-import { GuideFaqSection } from './components/GuideFaqSection';
 import { ContactFooterSection } from './components/ContactFooterSection';
+import { EndorsementsSection } from './components/EndorsementsSection';
+import { HeroSection } from './components/HeroSection';
+import { Navbar } from './components/Navbar';
 import { ProductModal } from './components/ProductModal';
-import { QuoteDrawer } from './components/QuoteDrawer';
-import { SearchModal } from './components/SearchModal';
+import { Product } from './data/products';
+import { Lang, LANG_META, UI_TEXT, t } from './i18n/translations';
 
-const QUOTE_STORAGE_KEY = 'skopan_quote_list_v1';
+const LANG_STORAGE_KEY = 'escoopan_lang_v2';
 
-function loadStoredQuote(): QuoteItem[] {
+function loadInitialLang(): Lang {
+  if (typeof window === 'undefined') return 'fa';
   try {
-    const raw = window.localStorage.getItem(QUOTE_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is QuoteItem =>
-        item && typeof item.productId === 'string' && typeof item.quantity === 'number' && item.quantity > 0
-    );
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'fa' || saved === 'en' || saved === 'ar') return saved;
   } catch {
-    return [];
+    // ignore storage errors
   }
+  return 'fa';
 }
 
 export default function App() {
-  const [activeCategory, setActiveCategory] = useState<ProductCategoryId>('all');
-  const [activeMaterial, setActiveMaterial] = useState<MaterialFilterId>('all');
-  const [quoteItems, setQuoteItems] = useState<QuoteItem[]>(() => loadStoredQuote());
-  const [quoteDrawerOpen, setQuoteDrawerOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [lang, setLang] = useState<Lang>(loadInitialLang);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    const meta = LANG_META[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = meta.dir;
+    document.title = t(UI_TEXT.documentTitle, lang);
     try {
-      window.localStorage.setItem(QUOTE_STORAGE_KEY, JSON.stringify(quoteItems));
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {
-      // Ignore storage errors in restricted browsing modes
+      // ignore storage errors
     }
-  }, [quoteItems]);
-
-  const showToast = (message: string) => {
-    setToastMessage(message);
-  };
+  }, [lang]);
 
   useEffect(() => {
     if (!toastMessage) return;
-    const timer = window.setTimeout(() => setToastMessage(null), 3200);
+    const timer = window.setTimeout(() => setToastMessage(null), 4200);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
-  const scrollToSection = (sectionId: string) => {
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const handleSelectCategoryAndScroll = (category: ProductCategoryId) => {
-    setActiveCategory(category);
-    setActiveMaterial('all');
-    scrollToSection('catalog');
-  };
-
-  const handleAddToQuote = (product: Product, quantity = 1) => {
-    setQuoteItems((prev) => addQuoteItem(prev, product.id, quantity));
-    showToast(`«${product.name}» به لیست استعلام قیمت اضافه شد.`);
-  };
-
-  const handleUpdateQuoteQty = (productId: string, quantity: number) => {
-    setQuoteItems((prev) => updateQuoteItemQty(prev, productId, quantity));
-  };
-
-  const handleRemoveQuoteItem = (productId: string) => {
-    setQuoteItems((prev) => removeQuoteItem(prev, productId));
-  };
-
-  const handleClearQuote = () => {
-    setQuoteItems([]);
-  };
-
-  const totalQuoteUnits = getTotalQuoteUnits(quoteItems);
+  const handleNotify = useCallback((message: string) => {
+    setToastMessage(message);
+  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#050811] text-slate-100">
-      {/* Subtle Animated Architectural Blueprint Background Layer */}
+      {/* Architectural Blueprint Grid & Ambient Radial Glows */}
       <div
         aria-hidden="true"
-        className="blueprint-grid pointer-events-none fixed inset-0 z-0 opacity-75"
+        className="blueprint-grid pointer-events-none fixed inset-0 -z-20 opacity-80"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(15,23,42,0.18)_0%,_rgba(5,8,17,0.92)_72%)]"
+        className="animate-ambient-drift pointer-events-none fixed -top-40 start-[-10%] -z-10 h-[520px] w-[520px] rounded-full bg-amber-500/12 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-ambient-drift pointer-events-none fixed top-[35%] end-[-12%] -z-10 h-[540px] w-[540px] rounded-full bg-cyan-500/12 blur-[140px]"
       />
 
-      {/* Main Content Shell */}
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Navbar
-          quoteCount={totalQuoteUnits}
-          onOpenQuote={() => setQuoteDrawerOpen(true)}
-          onOpenSearch={() => setSearchOpen(true)}
-          onSelectCategory={handleSelectCategoryAndScroll}
-        />
+      <Navbar lang={lang} onChangeLang={setLang} />
 
-        <main className="flex-1">
-          <HeroSection
-            onExploreSkopan={() => handleSelectCategoryAndScroll('skopan')}
-            onJumpContact={() => scrollToSection('contact')}
-          />
+      <main>
+        <HeroSection lang={lang} />
+        <AdvantagesSection lang={lang} />
+        <CatalogSection lang={lang} onSelectProduct={setSelectedProduct} />
+        <EndorsementsSection lang={lang} />
+        <AboutSection lang={lang} />
+        <ContactFooterSection lang={lang} onNotify={handleNotify} />
+      </main>
 
-          <AdvantagesSection />
-
-          <CatalogSection
-            products={PRODUCTS}
-            activeCategory={activeCategory}
-            activeMaterial={activeMaterial}
-            onChangeCategory={setActiveCategory}
-            onChangeMaterial={setActiveMaterial}
-            onOpenProductModal={setSelectedProduct}
-            onAddToQuote={(product) => handleAddToQuote(product, 1)}
-            onOpenSearch={() => setSearchOpen(true)}
-          />
-
-          <AboutSection />
-
-          <GuideFaqSection />
-
-          <ContactFooterSection
-            onNotify={showToast}
-            onSelectCategory={handleSelectCategoryAndScroll}
-            onOpenQuote={() => setQuoteDrawerOpen(true)}
-          />
-        </main>
-      </div>
-
-      {/* Modals & Slide-Over Quote Drawer */}
       <ProductModal
+        lang={lang}
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
-        onAddToQuote={handleAddToQuote}
       />
 
-      <QuoteDrawer
-        open={quoteDrawerOpen}
-        items={quoteItems}
-        products={PRODUCTS}
-        onClose={() => setQuoteDrawerOpen(false)}
-        onUpdateQty={handleUpdateQuoteQty}
-        onRemoveItem={handleRemoveQuoteItem}
-        onClearAll={handleClearQuote}
-        onNotify={showToast}
-      />
-
-      <SearchModal
-        open={searchOpen}
-        products={PRODUCTS}
-        onClose={() => setSearchOpen(false)}
-        onSelectProduct={setSelectedProduct}
-        onAddToQuote={(product) => handleAddToQuote(product, 1)}
-      />
-
-      {/* Subtle Floating Toast Notification */}
+      {/* Toast Confirmation Notification */}
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-[60] flex max-w-sm items-center gap-2.5 rounded-2xl border border-amber-400/45 bg-[#0B1222]/95 px-4 py-3 text-xs font-bold text-amber-100 shadow-[0_12px_36px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:text-sm"
+          className="fixed bottom-5 end-5 z-50 flex max-w-sm items-center gap-3 rounded-2xl border border-amber-400/50 bg-[#0B1224]/95 px-4 py-3.5 text-sm font-bold text-slate-100 shadow-[0_14px_36px_rgba(0,0,0,0.65)] backdrop-blur-xl"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-amber-400" />
           <span>{toastMessage}</span>
         </div>
       )}

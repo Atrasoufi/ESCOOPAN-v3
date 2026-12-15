@@ -1,173 +1,194 @@
-import React, { useEffect, useState } from 'react';
-import { Check, Minus, Plus, ShieldCheck, X } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Award, CheckCircle2, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
 import { Product } from '../data/products';
-import { toPersianDigits } from '../utils/catalog';
+import { CONTACT_CONFIG, Lang, UI_TEXT, t } from '../i18n/translations';
+import { buildWhatsappUrl } from '../utils/catalog';
 import { ProductVisual } from './ProductVisual';
 
 interface ProductModalProps {
+  lang: Lang;
   product: Product | null;
   onClose: () => void;
-  onAddToQuote: (product: Product, quantity: number) => void;
 }
 
-export function ProductModal({ product, onClose, onAddToQuote }: ProductModalProps) {
-  const [qty, setQty] = useState(1);
-
-  useEffect(() => {
-    setQty(1);
-  }, [product?.id]);
-
+export function ProductModal({ lang, product, onClose }: ProductModalProps) {
   useEffect(() => {
     if (!product) return;
-    const handleKey = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [product, onClose]);
 
   if (!product) return null;
 
+  const productName = t(product.name, lang);
+  const whatsappMessage = t(UI_TEXT.modal.whatsappPrefillPrefix, lang).replace(
+    '{product}',
+    productName
+  );
+  const whatsappHref = buildWhatsappUrl(whatsappMessage);
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
     >
-      {/* Backdrop */}
       <div
         onClick={onClose}
-        className="absolute inset-0 bg-slate-950/80 backdrop-blur-md transition-opacity duration-200"
+        className="fixed inset-0 bg-slate-950/82 backdrop-blur-md transition-opacity"
       />
 
-      {/* Modal Shell */}
-      <div
-        className="glow-card-shell relative z-10 max-h-[90vh] w-full max-w-3xl overflow-hidden transition-all duration-200"
-        data-active="true"
-      >
-            <div className="glow-card-border" aria-hidden="true" />
-            <div className="relative z-[1] flex max-h-[90vh] flex-col rounded-[inherit] border border-slate-700/80 bg-[#0B1120]/96 backdrop-blur-xl">
-              {/* Top Header */}
-              <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4 sm:px-6">
+      <div className="glow-card-shell relative z-10 max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl" data-active="true">
+        <div className="glow-card-ambient" aria-hidden="true" />
+        <div className="glow-card-border" aria-hidden="true" />
+
+        <div className="relative z-[1] flex max-h-[90vh] flex-col overflow-hidden rounded-[inherit] border border-slate-700/70 bg-[#080F1E]/95 backdrop-blur-xl">
+          {/* Header */}
+          <div className="flex items-start justify-between gap-4 border-b border-slate-800/90 px-5 py-4 sm:px-7 sm:py-5">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/35 bg-amber-500/12 px-2.5 py-1 text-xs font-bold text-amber-300">
+                  <Award className="h-3.5 w-3.5 text-amber-400" />
+                  {t(UI_TEXT.catalog.exclusiveBadge, lang)}
+                </span>
+                <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-xs font-bold text-cyan-300">
+                  {product.code}
+                </span>
+              </div>
+              <h3
+                id="product-modal-title"
+                className="mt-2.5 text-xl font-black text-white sm:text-2xl"
+              >
+                {productName}
+              </h3>
+              <p className="mt-1 text-xs font-medium text-cyan-300/90 sm:text-sm">
+                {t(product.subtitle, lang)}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t(UI_TEXT.modal.closeAria, lang)}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-300 transition hover:border-amber-400 hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Scrollable Body */}
+          <div className="overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+            <div className="grid gap-6 lg:grid-cols-12">
+              {/* Left/Start Visual & Highlights */}
+              <div className="space-y-5 lg:col-span-5">
+                <ProductVisual
+                  visualId={product.visualId}
+                  name={productName}
+                  className="aspect-[16/10] w-full"
+                />
+
+                <p className="text-sm leading-relaxed text-slate-300">
+                  {t(product.summary, lang)}
+                </p>
+
                 <div>
-                  <span className="text-xs font-bold text-amber-400">
-                    {product.badgeText} · {product.unitLabel}
-                  </span>
-                  <h3
-                    id="product-modal-title"
-                    className="mt-1 text-xl font-black text-white sm:text-2xl"
-                  >
-                    {product.name}
-                  </h3>
-                  <p className="mt-0.5 text-xs font-medium text-cyan-300">
-                    {product.subtitle}
+                  <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    {t(UI_TEXT.modal.compatibleTitle, lang)}
+                  </h4>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {product.materialTags.map((tag, idx) => (
+                      <span
+                        key={idx}
+                        className="rounded-lg border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-200"
+                      >
+                        {t(tag, lang)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right/End Engineering Spec Table & Highlights */}
+              <div className="space-y-5 lg:col-span-7">
+                <div>
+                  <h4 className="flex items-center gap-2 text-sm font-extrabold text-white">
+                    <ShieldCheck className="h-4 w-4 text-amber-400" />
+                    {t(UI_TEXT.modal.specsTitle, lang)}
+                  </h4>
+                  <div className="mt-3 overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-950/70">
+                    <dl className="divide-y divide-slate-800/80">
+                      {product.specs.map((row, idx) => (
+                        <div
+                          key={idx}
+                          className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-12 sm:items-center sm:gap-4"
+                        >
+                          <dt className="text-xs font-semibold text-slate-400 sm:col-span-5">
+                            {t(row.label, lang)}
+                          </dt>
+                          <dd className="text-xs font-bold text-slate-100 sm:col-span-7 sm:text-sm">
+                            {t(row.value, lang)}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-extrabold text-white">
+                    {t(UI_TEXT.modal.highlightsTitle, lang)}
+                  </h4>
+                  <ul className="mt-3 space-y-2.5">
+                    {product.highlights.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                        <span>{t(item, lang)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Direct Consultation Box */}
+                <div className="rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 via-slate-900/90 to-cyan-500/10 p-4">
+                  <p className="text-xs leading-relaxed text-slate-300">
+                    {t(UI_TEXT.modal.consultationNote, lang)}
                   </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="بستن پنجره مشخصات فنی"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300 transition-colors hover:border-amber-400/60 hover:text-white cursor-pointer"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-
-              {/* Scrollable Content */}
-              <div className="overflow-y-auto px-5 py-5 sm:px-6">
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-                  <div className="md:col-span-5 space-y-4">
-                    <ProductVisual
-                      visualId={product.visualId}
-                      name={product.name}
-                      className="aspect-[4/3] w-full"
-                    />
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
-                      <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-amber-300">
-                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                        <span>ویژگی‌های کلیدی اجرایی</span>
-                      </div>
-                      <ul className="space-y-2 text-xs leading-6 text-slate-300">
-                        {product.highlights.map((item) => (
-                          <li key={item} className="flex items-start gap-2">
-                            <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-7 space-y-5">
-                    <p className="text-sm leading-7 text-slate-300">{product.summary}</p>
-
-                    {/* Technical Spec Table */}
-                    <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/70">
-                      <div className="border-b border-slate-800 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-slate-200">
-                        جدول مشخصات فنی و بسته‌بندی
-                      </div>
-                      <dl className="divide-y divide-slate-800/80 text-xs sm:text-sm">
-                        {product.specs.map((spec) => (
-                          <div
-                            key={spec.label}
-                            className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-12 sm:gap-3"
-                          >
-                            <dt className="font-semibold text-slate-400 sm:col-span-5">
-                              {spec.label}
-                            </dt>
-                            <dd className="font-medium text-slate-100 tabular-nums sm:col-span-7">
-                              {spec.value}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Footer Action Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 bg-slate-950/80 px-5 py-4 sm:px-6">
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-semibold text-slate-400">تعداد ({product.unitLabel}):</span>
-                  <div className="inline-flex items-center rounded-xl border border-slate-700 bg-slate-900">
-                    <button
-                      type="button"
-                      onClick={() => setQty((prev) => Math.max(1, prev - 1))}
-                      aria-label="کاهش تعداد"
-                      className="inline-flex h-9 w-9 items-center justify-center text-slate-300 hover:text-amber-300 cursor-pointer"
+                  <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-shimmer inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-3 text-xs font-extrabold text-slate-950 shadow-[0_8px_24px_rgba(245,158,11,0.3)] transition hover:brightness-110 sm:text-sm"
                     >
-                      <Minus className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <span className="min-w-10 text-center text-sm font-bold text-white tabular-nums">
-                      {toPersianDigits(qty)}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setQty((prev) => prev + 1)}
-                      aria-label="افزایش تعداد"
-                      className="inline-flex h-9 w-9 items-center justify-center text-slate-300 hover:text-amber-300 cursor-pointer"
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>{t(UI_TEXT.modal.whatsappConsultBtn, lang)}</span>
+                    </a>
+                    <a
+                      href={`tel:${CONTACT_CONFIG.phoneHref}`}
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/12 px-4 py-3 text-xs font-bold text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-white sm:text-sm"
                     >
-                      <Plus className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                      <Phone className="h-4 w-4 shrink-0" />
+                      <span dir="ltr">{t(CONTACT_CONFIG.phoneDisplay, lang)}</span>
+                    </a>
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    onAddToQuote(product, qty);
-                    onClose();
-                  }}
-                  className="btn-shimmer inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-amber-500 to-orange-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition-all hover:shadow-[0_0_32px_rgba(245,158,11,0.55)] cursor-pointer"
-                >
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  <span>افزودن به لیست استعلام قیمت</span>
-                </button>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </div>
   );
 }

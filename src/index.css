@@ -5,16 +5,23 @@
     color-scheme: dark;
   }
 
-  html {
-    font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background-color: #050811;
-    color: #f1f5f9;
-  }
-
+  html,
   body {
     font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background-color: #050811;
+    color: #f1f5f9;
     letter-spacing: 0;
+  }
+
+  html[lang="en"],
+  html[lang="en"] body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  html[lang="fa"],
+  html[lang="ar"] {
+    font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 }
 
@@ -206,7 +213,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

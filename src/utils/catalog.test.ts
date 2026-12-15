@@ -1,76 +1,86 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS, ApplicationCategory } from '../data/products.ts';
 import {
-  addQuoteItem,
-  filterProducts,
-  formatWhatsAppQuoteSummary,
-  getTotalQuoteUnits,
-  normalizeDigits,
-  removeQuoteItem,
-  toPersianDigits,
-  updateQuoteItemQty,
-  validateIranPhone,
-} from './catalog';
+  ADVANTAGES,
+  ENDORSEMENTS,
+  FACTORY_METRICS,
+  Lang,
+  UI_TEXT,
+} from '../i18n/translations.ts';
+import {
+  buildWhatsappUrl,
+  filterProductsByCategory,
+  normalizeDigitsToLatin,
+  toLocalizedDigits,
+  validatePhoneNumber,
+} from './catalog.ts';
 
-test('catalog contains all 9 expected Skopan, partner, and accessory items', () => {
-  assert.equal(PRODUCTS.length, 9);
-  assert.equal(filterProducts(PRODUCTS, 'skopan', 'all').length, 4);
-  assert.equal(filterProducts(PRODUCTS, 'partner', 'all').length, 2);
-  assert.equal(filterProducts(PRODUCTS, 'accessories', 'all').length, 3);
+const LANGS: Lang[] = ['fa', 'en', 'ar'];
+
+test('100% of catalog products are exclusively ESCOOPAN with zero partner brands', () => {
+  assert.ok(PRODUCTS.length >= 7, 'Expected at least 7 exclusive ESCOOPAN products');
+  for (const product of PRODUCTS) {
+    assert.equal(product.brand, 'ESCOOPAN');
+    for (const lang of LANGS) {
+      assert.ok(product.name[lang].trim().length > 0, `Missing name for ${product.id} in ${lang}`);
+      assert.ok(product.subtitle[lang].trim().length > 0, `Missing subtitle for ${product.id} in ${lang}`);
+      assert.ok(product.summary[lang].trim().length > 0, `Missing summary for ${product.id} in ${lang}`);
+      assert.ok(!product.name[lang].includes('همکار'), 'Partner brand copy must not exist');
+      assert.ok(!product.summary[lang].includes('همکار'), 'Partner brand copy must not exist');
+    }
+    assert.ok(product.specs.length >= 4, `Expected full technical specs for ${product.id}`);
+  }
 });
 
-test('filtering by material and Persian search query works accurately', () => {
-  const brickItems = filterProducts(PRODUCTS, 'all', 'brick');
-  assert.ok(brickItems.some((p) => p.id === 'skopan-linear-groove'));
-  assert.ok(brickItems.every((p) => p.materials.includes('brick')));
+test('filterProductsByCategory returns accurate slices for every architectural application tab', () => {
+  const categories: ApplicationCategory[] = ['all', 'stone', 'brick', 'ceramic', 'accessories'];
+  assert.equal(filterProductsByCategory(PRODUCTS, 'all').length, PRODUCTS.length);
 
-  const cableSearch = filterProducts(PRODUCTS, 'all', 'all', 'بکسل');
-  assert.equal(cableSearch.length, 1);
-  assert.equal(cableSearch[0].id, 'acc-steel-cable');
+  for (const cat of categories.slice(1)) {
+    const items = filterProductsByCategory(PRODUCTS, cat);
+    assert.ok(items.length >= 1, `Expected at least 1 product in category ${cat}`);
+    assert.ok(items.every((item) => item.category === cat));
+  }
 });
 
-test('quote list operations add, increment, update, remove, and sum units', () => {
-  let items = addQuoteItem([], 'skopan-butterfly', 2);
-  assert.equal(items.length, 1);
-  assert.equal(items[0].quantity, 2);
+test('trilingual dictionary covers FA, EN, and AR across metrics, advantages, and endorsements', () => {
+  assert.equal(FACTORY_METRICS.length, 4);
+  assert.equal(ADVANTAGES.length, 3);
+  assert.ok(ENDORSEMENTS.length >= 3);
 
-  items = addQuoteItem(items, 'skopan-butterfly', 3);
-  assert.equal(items[0].quantity, 5);
-
-  items = addQuoteItem(items, 'acc-glue-123', 1);
-  assert.equal(getTotalQuoteUnits(items), 6);
-
-  items = updateQuoteItemQty(items, 'skopan-butterfly', 4);
-  assert.equal(getTotalQuoteUnits(items), 5);
-
-  items = updateQuoteItemQty(items, 'acc-glue-123', 0);
-  assert.equal(items.length, 1);
-
-  items = removeQuoteItem(items, 'skopan-butterfly');
-  assert.equal(items.length, 0);
+  for (const lang of LANGS) {
+    for (const metric of FACTORY_METRICS) {
+      assert.ok(metric.value[lang].trim().length > 0);
+      assert.ok(metric.label[lang].trim().length > 0);
+      assert.ok(metric.detail[lang].trim().length > 0);
+    }
+    for (const endorsement of ENDORSEMENTS) {
+      assert.ok(endorsement.name[lang].trim().length > 0);
+      assert.ok(endorsement.role[lang].trim().length > 0);
+      assert.ok(endorsement.project[lang].trim().length > 0);
+      assert.ok(endorsement.quote[lang].trim().length > 20);
+    }
+    assert.ok(UI_TEXT.about.headOfficeAddress[lang].trim().length > 0);
+    assert.ok(UI_TEXT.about.workshopAddress[lang].trim().length > 0);
+    assert.ok(UI_TEXT.footer.copyright[lang].includes('ESCOOPAN'));
+  }
 });
 
-test('Iranian phone validation accepts Latin and Persian numerals and rejects invalid numbers', () => {
-  assert.equal(validateIranPhone('09181234567'), true);
-  assert.equal(validateIranPhone('۰۹۱۲-۳۴۵-۶۷۸۹'), true);
-  assert.equal(validateIranPhone('08633000000'), true);
-  assert.equal(validateIranPhone('12345'), false);
-  assert.equal(validateIranPhone(''), false);
-});
+test('digit localization and phone validation work across Persian, Arabic, and Latin numerals', () => {
+  assert.equal(toLocalizedDigits(8, 'fa'), '۸');
+  assert.equal(toLocalizedDigits(8, 'ar'), '٨');
+  assert.equal(toLocalizedDigits(8, 'en'), '8');
 
-test('WhatsApp quote summary formats products and Persian digits cleanly', () => {
-  assert.equal(toPersianDigits('2026'), '۲۰۲۶');
-  assert.equal(normalizeDigits('۰۹۱۸۱۲۳۴۵۶۷'), '09181234567');
+  assert.equal(normalizeDigitsToLatin('۰۹۱۲-۳۴۵-۶۷۸۹'), '0912-345-6789');
+  assert.equal(normalizeDigitsToLatin('٠٩١٢٣٤٥٦٧٨٩'), '09123456789');
 
-  const summary = formatWhatsAppQuoteSummary(
-    [{ productId: 'skopan-butterfly', quantity: 3 }],
-    PRODUCTS,
-    { phone: '09181234567', city: 'تهران' }
-  );
+  assert.equal(validatePhoneNumber('۰۹۱۲-۳۴۵-۶۷۸۹'), true);
+  assert.equal(validatePhoneNumber('+98 912 345 6789'), true);
+  assert.equal(validatePhoneNumber('٠٩١٢٣٤٥٦٧٨٩'), true);
+  assert.equal(validatePhoneNumber('12345'), false);
 
-  assert.ok(summary.includes('اسکوپ پروانه‌ای اسکوپان'));
-  assert.ok(summary.includes('۳ کارتن ۵۰۰ عددی'));
-  assert.ok(summary.includes('تهران'));
-  assert.ok(summary.includes('۰۹۱۸۱۲۳۴۵۶۷'));
+  const url = buildWhatsappUrl('ESCOOPAN inquiry');
+  assert.ok(url.startsWith('https://wa.me/'));
+  assert.ok(url.includes(encodeURIComponent('ESCOOPAN inquiry')));
 });

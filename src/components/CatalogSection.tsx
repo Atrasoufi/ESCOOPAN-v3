@@ -1,283 +1,176 @@
-import React, { useState } from 'react';
-import { Check, FileText, Plus, RotateCcw, Search } from 'lucide-react';
-import {
-  CATEGORIES,
-  MATERIAL_FILTERS,
-  MaterialFilterId,
-  Product,
-  ProductCategoryId,
-} from '../data/products';
-import { filterProducts, toPersianDigits } from '../utils/catalog';
-import { TiltGlowCard } from './TiltGlowCard';
+import React, { useMemo, useState } from 'react';
+import { Award, ArrowLeft, ArrowRight, FileSpreadsheet, Layers } from 'lucide-react';
+import { ApplicationCategory, Product, PRODUCTS } from '../data/products';
+import { Lang, LANG_META, UI_TEXT, t } from '../i18n/translations';
+import { filterProductsByCategory, toLocalizedDigits } from '../utils/catalog';
 import { ProductVisual } from './ProductVisual';
+import { Reveal } from './Reveal';
+import { TiltGlowCard } from './TiltGlowCard';
 
 interface CatalogSectionProps {
-  products: Product[];
-  activeCategory: ProductCategoryId;
-  activeMaterial: MaterialFilterId;
-  onChangeCategory: (category: ProductCategoryId) => void;
-  onChangeMaterial: (material: MaterialFilterId) => void;
-  onOpenProductModal: (product: Product) => void;
-  onAddToQuote: (product: Product) => void;
-  onOpenSearch: () => void;
+  lang: Lang;
+  onSelectProduct: (product: Product) => void;
 }
 
-export function CatalogSection({
-  products,
-  activeCategory,
-  activeMaterial,
-  onChangeCategory,
-  onChangeMaterial,
-  onOpenProductModal,
-  onAddToQuote,
-  onOpenSearch,
-}: CatalogSectionProps) {
-  const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
+const APPLICATION_TABS: ApplicationCategory[] = [
+  'all',
+  'stone',
+  'brick',
+  'ceramic',
+  'accessories',
+];
 
-  const filteredProducts = filterProducts(products, activeCategory, activeMaterial);
-  const currentCategoryMeta = CATEGORIES.find((c) => c.id === activeCategory);
+export function CatalogSection({ lang, onSelectProduct }: CatalogSectionProps) {
+  const [activeCategory, setActiveCategory] = useState<ApplicationCategory>('all');
+  const isRtl = LANG_META[lang].dir === 'rtl';
 
-  const handleAddClick = (product: Product) => {
-    onAddToQuote(product);
-    setRecentlyAddedId(product.id);
-    window.setTimeout(() => {
-      setRecentlyAddedId((prev) => (prev === product.id ? null : prev));
-    }, 1100);
-  };
-
-  const getBadgeStyle = (category: Product['category']) => {
-    if (category === 'skopan') {
-      return 'border-amber-400/50 bg-amber-500/18 text-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.28)]';
-    }
-    if (category === 'partner') {
-      return 'border-cyan-400/45 bg-cyan-500/15 text-cyan-200 shadow-[0_0_14px_rgba(6,182,212,0.22)]';
-    }
-    return 'border-violet-400/40 bg-violet-500/15 text-violet-200';
-  };
+  const filteredProducts = useMemo(
+    () => filterProductsByCategory(PRODUCTS, activeCategory),
+    [activeCategory]
+  );
 
   return (
-    <section
-      id="catalog"
-      aria-labelledby="catalog-heading"
-      className="relative py-16 sm:py-24"
-    >
+    <section id="catalog" className="relative py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-xs font-bold text-amber-400">کاتالوگ مهندسی و فروش عمده</p>
-            <h2
-              id="catalog-heading"
-              className="mt-1.5 text-2xl font-black text-white sm:text-3xl lg:text-4xl"
-            >
-              محصولات و تجهیزات نما
-            </h2>
+        <Reveal>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-amber-400">
+                <Layers className="h-4 w-4" />
+                {t(UI_TEXT.catalog.eyebrow, lang)}
+              </span>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
+                {t(UI_TEXT.catalog.title, lang)}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-300">
+                {t(UI_TEXT.catalog.subtitle, lang)}
+              </p>
+            </div>
+
+            <div className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-800/90 bg-slate-900/75 px-4 py-2.5 text-xs font-semibold text-slate-300 lg:self-auto">
+              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.9)]" />
+              <span className="tabular-nums text-white font-bold">
+                {toLocalizedDigits(filteredProducts.length, lang)}
+              </span>
+              <span>{t(UI_TEXT.catalog.productsCountSuffix, lang)}</span>
+            </div>
           </div>
+        </Reveal>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-medium text-slate-400 tabular-nums">
-              نمایش {toPersianDigits(filteredProducts.length)} محصول از {toPersianDigits(products.length)} قلم
-            </span>
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-200 cursor-pointer"
-            >
-              <Search className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-              <span>جستجوی سریع کالا</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Animated Category Tabs with Sliding Active Indicator */}
-        <div
-          role="tablist"
-          aria-label="دسته‌بندی محصولات"
-          className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-800/90 bg-slate-950/75 p-1.5 backdrop-blur-md"
-        >
-          {CATEGORIES.map((tab) => {
-            const isActive = activeCategory === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onChangeCategory(tab.id)}
-                className={`relative rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 sm:text-sm whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? 'bg-gradient-to-l from-amber-400 via-amber-500 to-orange-500 text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)]'
-                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
-                }`}
-              >
-                <span className="relative z-10">{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Category Intro Description Banner */}
-        {currentCategoryMeta?.intro && (
+        {/* Application Filter Tabs */}
+        <Reveal delayMs={80}>
           <div
-            key={currentCategoryMeta.id}
-            className="mb-6 rounded-2xl border border-amber-500/25 bg-gradient-to-l from-amber-500/10 via-slate-900/80 to-cyan-500/10 px-5 py-4 text-sm leading-7 text-slate-200 backdrop-blur-md transition-all duration-300"
+            role="tablist"
+            aria-label={t(UI_TEXT.catalog.title, lang)}
+            className="mt-8 flex flex-wrap items-center gap-2.5 rounded-2xl border border-slate-800/80 bg-slate-900/55 p-2.5 backdrop-blur-md"
           >
-            {currentCategoryMeta.intro}
-          </div>
-        )}
-
-        {/* Material Filter Chips */}
-        <div
-          role="group"
-          aria-label="فیلتر بر اساس مصالح نما"
-          className="mb-8 flex flex-wrap items-center gap-2"
-        >
-          <span className="ml-2 text-xs font-semibold text-slate-400">فیلتر متریال:</span>
-          {MATERIAL_FILTERS.map((chip) => {
-            const isSelected = activeMaterial === chip.id;
-            return (
-              <button
-                key={chip.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => onChangeMaterial(chip.id)}
-                className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                  isSelected
-                    ? 'border-cyan-400/70 bg-cyan-500/20 text-cyan-100 shadow-[0_0_16px_rgba(6,182,212,0.25)]'
-                    : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 hover:text-white'
-                }`}
-              >
-                {chip.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Product Grid */}
-        {filteredProducts.length === 0 ? (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-10 text-center">
-            <p className="text-base font-bold text-slate-200">
-              محصولی با این ترکیب دسته و متریال یافت نشد.
-            </p>
-            <p className="mt-2 text-sm text-slate-400">
-              برای مشاهده تمام اسکوپ‌ها و ملزومات نصب، فیلترها را بازنشانی کنید.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                onChangeCategory('all');
-                onChangeMaterial('all');
-              }}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-200 transition-colors hover:bg-amber-500/25 cursor-pointer"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>نمایش همه محصولات</span>
-            </button>
-          </div>
-        ) : (
-          <div
-            data-testid="product-grid"
-            className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {filteredProducts.map((product) => {
-              const isAdded = recentlyAddedId === product.id;
+            {APPLICATION_TABS.map((category) => {
+              const isSelected = activeCategory === category;
+              const tabCount = filterProductsByCategory(PRODUCTS, category).length;
               return (
-                <div key={product.id} className="h-full">
-                  <TiltGlowCard className="h-full" innerClassName="flex flex-col p-5">
-                    {/* Visual Thumbnail + Origin Badge */}
-                    <div className="relative">
-                      <ProductVisual
-                        visualId={product.visualId}
-                        name={product.name}
-                        className="aspect-[16/10] w-full"
-                      />
-                      <span
-                        className={`absolute top-3 right-3 z-20 rounded-lg border px-2.5 py-1 text-[11px] font-bold backdrop-blur-md ${getBadgeStyle(
-                          product.category
-                        )}`}
-                      >
-                        {product.badgeText}
-                      </span>
-                    </div>
-
-                    {/* Card Body */}
-                    <div className="mt-4 flex flex-1 flex-col">
-                      {/* Material Compatibility Unboxed Metadata */}
-                      <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-cyan-300/90">
-                        {product.materialLabels.map((label, i) => (
-                          <React.Fragment key={label}>
-                            {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
-                            <span>{label}</span>
-                          </React.Fragment>
-                        ))}
-                        <span aria-hidden="true" className="text-slate-600">·</span>
-                        <span className="text-slate-400">{product.unitLabel}</span>
-                      </div>
-
-                      <h3 className="mt-2 text-lg font-extrabold text-white">
-                        {product.name}
-                      </h3>
-                      <p className="mt-1 text-xs font-semibold text-amber-300/90">
-                        {product.subtitle}
-                      </p>
-
-                      <p className="mt-2.5 text-sm leading-6 text-slate-300">
-                        {product.summary}
-                      </p>
-
-                      {/* Concise Spec Highlights */}
-                      <ul className="mt-3.5 space-y-1.5 border-t border-slate-800/80 pt-3 text-xs text-slate-300">
-                        {product.highlights.slice(0, 2).map((point) => (
-                          <li key={point} className="flex items-start gap-2">
-                            <span
-                              aria-hidden="true"
-                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"
-                            />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Actions Footer */}
-                      <div className="mt-5 grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2">
-                        <button
-                          type="button"
-                          onClick={() => onOpenProductModal(product)}
-                          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-xs font-bold text-slate-200 transition-all hover:border-cyan-400/60 hover:bg-slate-800 hover:text-cyan-200 whitespace-nowrap cursor-pointer"
-                        >
-                          <FileText className="h-3.5 w-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
-                          <span>مشاهده مشخصات فنی</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => handleAddClick(product)}
-                          className={`btn-shimmer inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-all active:scale-95 whitespace-nowrap cursor-pointer ${
-                            isAdded
-                              ? 'bg-emerald-500 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.4)]'
-                              : 'bg-gradient-to-l from-amber-500 to-orange-500 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:shadow-[0_0_28px_rgba(245,158,11,0.45)]'
-                          }`}
-                        >
-                          {isAdded ? (
-                            <>
-                              <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-                              <span>به لیست اضافه شد</span>
-                            </>
-                          ) : (
-                            <>
-                              <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
-                              <span>افزودن به لیست استعلام</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  </TiltGlowCard>
-                </div>
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveCategory(category)}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm ${
+                    isSelected
+                      ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 shadow-[0_8px_24px_rgba(245,158,11,0.32)]'
+                      : 'border border-transparent bg-slate-950/60 text-slate-300 hover:border-slate-700 hover:bg-slate-800/80 hover:text-white'
+                  }`}
+                >
+                  <span>{t(UI_TEXT.catalog.tabs[category], lang)}</span>
+                  <span
+                    className={`rounded-md px-1.5 py-0.5 text-[11px] tabular-nums ${
+                      isSelected
+                        ? 'bg-slate-950/20 text-slate-950'
+                        : 'bg-slate-800/90 text-slate-400'
+                    }`}
+                  >
+                    {toLocalizedDigits(tabCount, lang)}
+                  </span>
+                </button>
               );
             })}
           </div>
-        )}
+        </Reveal>
+
+        {/* Exclusive ESCOOPAN Product Grid */}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {filteredProducts.map((product, index) => (
+            <Reveal key={product.id} delayMs={Math.min(index * 55, 220)} className="h-full">
+              <TiltGlowCard className="h-full" innerClassName="flex flex-col p-4">
+                {/* Exclusive Manufacturer Badge & Code */}
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/35 bg-amber-500/12 px-2.5 py-1 text-[11px] font-bold text-amber-300">
+                    <Award className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                    <span>{t(UI_TEXT.catalog.exclusiveBadge, lang)}</span>
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold tracking-wider text-cyan-300/90">
+                    {product.code}
+                  </span>
+                </div>
+
+                {/* Product 3D-Styled SVG Visual */}
+                <button
+                  type="button"
+                  onClick={() => onSelectProduct(product)}
+                  aria-label={`${t(UI_TEXT.catalog.viewSpecsBtn, lang)} — ${t(product.name, lang)}`}
+                  className="block w-full text-start focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-xl"
+                >
+                  <ProductVisual
+                    visualId={product.visualId}
+                    name={t(product.name, lang)}
+                    className="aspect-[16/10] w-full"
+                  />
+                </button>
+
+                {/* Product Body */}
+                <div className="mt-4 flex flex-1 flex-col">
+                  <h3 className="text-base font-extrabold leading-snug text-white">
+                    {t(product.name, lang)}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-cyan-300/90">
+                    {t(product.subtitle, lang)}
+                  </p>
+                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-slate-300">
+                    {t(product.summary, lang)}
+                  </p>
+
+                  {/* Compatible Material Tags */}
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {product.materialTags.map((tag, idx) => (
+                      <span
+                        key={idx}
+                        className="rounded-md border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 text-[11px] font-medium text-slate-300"
+                      >
+                        {t(tag, lang)}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Single Crisp Action Button: View Technical Specs */}
+                  <div className="mt-5 pt-3 border-t border-slate-800/80">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProduct(product)}
+                      className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-gradient-to-r from-amber-500/18 via-orange-500/15 to-cyan-500/15 px-3.5 py-2.5 text-xs font-extrabold text-amber-200 transition-all hover:border-amber-400 hover:from-amber-500 hover:to-orange-600 hover:text-slate-950 hover:shadow-[0_10px_28px_rgba(245,158,11,0.3)]"
+                    >
+                      <FileSpreadsheet className="h-4 w-4 shrink-0" />
+                      <span>{t(UI_TEXT.catalog.viewSpecsBtn, lang)}</span>
+                      {isRtl ? (
+                        <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+                      ) : (
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </TiltGlowCard>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

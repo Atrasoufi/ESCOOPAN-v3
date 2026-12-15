@@ -1,343 +1,216 @@
-import React, { useState, useRef, useEffect } from 'react';
-import {
-  ChevronDown,
-  ClipboardList,
-  Menu,
-  MessageCircle,
-  Phone,
-  Search,
-  X,
-} from 'lucide-react';
-import { COMPANY_INFO, ProductCategoryId } from '../data/products';
-import { toPersianDigits } from '../utils/catalog';
+import React, { useState } from 'react';
+import { Globe, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { CONTACT_CONFIG, Lang, LANG_META, UI_TEXT, t } from '../i18n/translations';
+import { buildWhatsappUrl } from '../utils/catalog';
 
 interface NavbarProps {
-  quoteCount: number;
-  onOpenQuote: () => void;
-  onOpenSearch: () => void;
-  onSelectCategory: (category: ProductCategoryId) => void;
+  lang: Lang;
+  onChangeLang: (lang: Lang) => void;
 }
 
-export function BrandLogoMark() {
-  return (
-    <svg
-      viewBox="0 0 44 44"
-      className="h-10 w-10 shrink-0 drop-shadow-[0_0_12px_rgba(245,158,11,0.35)]"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="skopanMetalGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FDE68A" />
-          <stop offset="48%" stopColor="#F59E0B" />
-          <stop offset="100%" stopColor="#EA580C" />
-        </linearGradient>
-        <linearGradient id="skopanSteel" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#E2E8F0" />
-          <stop offset="50%" stopColor="#94A3B8" />
-          <stop offset="100%" stopColor="#38BDF8" />
-        </linearGradient>
-        <linearGradient id="skopanFrame" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#1E293B" />
-          <stop offset="100%" stopColor="#090F1E" />
-        </linearGradient>
-      </defs>
-      <rect
-        x="2"
-        y="2"
-        width="40"
-        height="40"
-        rx="11"
-        fill="url(#skopanFrame)"
-        stroke="rgba(148,163,184,0.3)"
-        strokeWidth="1.2"
-      />
-      <path d="M11 14 L25 14 L30 22 L19 22 Z" fill="url(#skopanSteel)" />
-      <path d="M14 22 L33 22 L28 31 L14 31 Z" fill="url(#skopanMetalGold)" />
-      <path d="M21 10 L25 14 L19 22 L14 22 Z" fill="#F8FAFC" opacity="0.7" />
-      <circle cx="22" cy="26.5" r="2.2" fill="#050811" />
-    </svg>
-  );
-}
+const LANG_OPTIONS: Lang[] = ['fa', 'en', 'ar'];
 
-const PRODUCT_DROPDOWN_LINKS: { label: string; category: ProductCategoryId }[] = [
-  { label: 'اسکوپ تولیدی اسکوپان (سنگ، آجر، سرامیک)', category: 'skopan' },
-  { label: 'محصولات برندهای همکار', category: 'partner' },
-  { label: 'متفرقات و ملزومات اجرا', category: 'accessories' },
-];
-
-export function Navbar({
-  quoteCount,
-  onOpenQuote,
-  onOpenSearch,
-  onSelectCategory,
-}: NavbarProps) {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+export function Navbar({ lang, onChangeLang }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const navLinks = [
+    { href: '#hero', label: t(UI_TEXT.nav.home, lang) },
+    { href: '#catalog', label: t(UI_TEXT.nav.products, lang) },
+    { href: '#endorsements', label: t(UI_TEXT.nav.endorsements, lang) },
+    { href: '#about', label: t(UI_TEXT.nav.about, lang) },
+    { href: '#contact', label: t(UI_TEXT.nav.contact, lang) },
+  ];
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  const handleCategoryClick = (category: ProductCategoryId) => {
-    setDropdownOpen(false);
-    setMobileMenuOpen(false);
-    onSelectCategory(category);
-  };
+  const whatsappUrl = buildWhatsappUrl(
+    lang === 'en'
+      ? 'Hello ESCOOPAN team, I would like technical advice on facade clamps.'
+      : lang === 'ar'
+      ? 'مرحباً فريق اسكوبان، أرغب في استشارة فنية حول مشابك الواجهات.'
+      : 'سلام، برای مشاوره فنی محصولات اختصاصی اسکوپان تماس می‌گیرم.'
+  );
 
   return (
-    <>
-      {/* Top Glowing Utility Bar */}
-      <div className="relative z-40 border-b border-amber-500/20 bg-gradient-to-l from-[#090F1E] via-[#0F172A] to-[#090F1E] text-xs text-slate-300">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-l from-transparent via-amber-400/60 to-cyan-400/60"
-        />
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-          <p className="text-[11px] font-medium text-slate-200 sm:text-xs">
-            {COMPANY_INFO.topBarAnnouncement}
-          </p>
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+    <header className="sticky top-0 z-40">
+      {/* Slim Top Glowing Utility Bar */}
+      <div className="border-b border-amber-500/20 bg-gradient-to-r from-[#070D1C] via-[#0F172A] to-[#070D1C]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11px] sm:px-6 lg:px-8 sm:text-xs">
+          <div className="flex min-w-0 items-center gap-2 text-slate-300">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)]" />
+            <p className="truncate font-medium">
+              {t(UI_TEXT.topBarAnnouncement, lang)}
+            </p>
+          </div>
+
+          <div className="hidden shrink-0 items-center gap-4 md:flex">
             <a
-              href={COMPANY_INFO.phoneHref}
-              className="inline-flex items-center gap-1.5 text-slate-200 transition-colors hover:text-amber-300 whitespace-nowrap tabular-nums"
+              href={`tel:${CONTACT_CONFIG.phoneHref}`}
+              className="inline-flex items-center gap-1.5 font-semibold text-slate-200 transition hover:text-amber-300"
             >
-              <Phone className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-              <span dir="ltr">{COMPANY_INFO.phoneDisplay}</span>
+              <Phone className="h-3.5 w-3.5 text-amber-400" />
+              <span dir="ltr">{t(CONTACT_CONFIG.phoneDisplay, lang)}</span>
             </a>
-            <span className="h-3.5 w-px bg-slate-700" aria-hidden="true" />
             <a
-              href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
+              href={whatsappUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-200 transition-all hover:border-cyan-300/60 hover:bg-cyan-500/20 whitespace-nowrap"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-bold text-cyan-300 transition hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-white"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-              <span>واتساپ مستقیم</span>
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>{t(UI_TEXT.whatsappLabel, lang)}</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Sticky Glassmorphic Header */}
-      <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#050811]/88 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl'
-            : 'bg-[#050811]/70 backdrop-blur-lg'
-        }`}
+      {/* Main Floating Glassmorphic Navigation Bar */}
+      <nav
+        aria-label="Primary Navigation"
+        className="relative border-b border-slate-800/80 bg-[#050811]/82 backdrop-blur-xl"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-l from-transparent via-amber-500/45 to-cyan-400/45"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent"
         />
-        <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-2 px-3 sm:h-[68px] sm:gap-4 sm:px-6 lg:px-8">
-          {/* Brand Logo */}
+
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 lg:px-8">
+          {/* Brand Emblem */}
           <a
             href="#hero"
-            className="flex items-center gap-2.5 sm:gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-xl"
+            className="flex min-w-0 shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-xl"
           >
-            <BrandLogoMark />
-            <div className="flex flex-col leading-tight">
-              <span className="text-base font-extrabold tracking-tight text-white sm:text-lg whitespace-nowrap">
-                {COMPANY_INFO.brandName}
-              </span>
-              <span className="hidden text-[11px] font-medium text-slate-400 sm:block whitespace-nowrap">
-                {COMPANY_INFO.brandSubtitle}
-              </span>
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/45 bg-gradient-to-br from-amber-500 via-orange-600 to-slate-900 shadow-[0_0_20px_rgba(245,158,11,0.3)]">
+              <svg viewBox="0 0 36 36" className="h-6 w-6 text-slate-950" aria-hidden="true">
+                <path
+                  d="M6 15 L15 9 L18 14 L10 21 Z M30 15 L21 9 L18 14 L26 21 Z M15 11 L21 11 L23 26 L13 26 Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="text-base font-black tracking-tight text-white sm:text-lg">
+                  {t(UI_TEXT.brandName, lang)}
+                </span>
+                {lang !== 'en' && (
+                  <span className="hidden rounded border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-cyan-300 sm:inline-block">
+                    ESCOOPAN
+                  </span>
+                )}
+              </div>
+              <p className="hidden truncate text-[11px] font-medium text-slate-400 sm:block">
+                {t(UI_TEXT.brandTagline, lang)}
+              </p>
             </div>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav
-            aria-label="منوی اصلی"
-            className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300"
-          >
-            <a
-              href="#hero"
-              className="py-2 transition-colors hover:text-amber-300 whitespace-nowrap shrink-0"
-            >
-              صفحه اصلی
-            </a>
+          {/* Desktop Navigation Links */}
+          <div className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-800/70 hover:text-amber-300"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
 
-            {/* Products Animated Dropdown */}
+          {/* Right/End Controls: Glowing Trilingual Switcher + Direct Call/WhatsApp + Mobile Menu */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            {/* Trilingual Language Switcher */}
             <div
-              ref={dropdownRef}
-              className="relative"
-              onMouseEnter={() => setDropdownOpen(true)}
-              onMouseLeave={() => setDropdownOpen(false)}
+              role="group"
+              aria-label={t(UI_TEXT.nav.langSwitcherAria, lang)}
+              className="flex items-center rounded-xl border border-slate-700/80 bg-slate-900/90 p-0.5 shadow-[0_0_20px_rgba(6,182,212,0.12)]"
             >
-              <button
-                type="button"
-                aria-expanded={dropdownOpen}
-                aria-haspopup="menu"
-                onClick={() => setDropdownOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 py-2 text-slate-200 transition-colors hover:text-amber-300 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>محصولات</span>
-                <ChevronDown
-                  className={`h-4 w-4 text-amber-400 transition-transform duration-200 ${
-                    dropdownOpen ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              <div
-                role="menu"
-                className={`absolute right-0 top-full mt-1.5 w-80 origin-top-right rounded-2xl border border-slate-700/80 bg-[#0B1120]/96 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  dropdownOpen
-                    ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
-                    : 'pointer-events-none translate-y-2 scale-95 opacity-0'
-                }`}
-              >
-                {PRODUCT_DROPDOWN_LINKS.map((item) => (
+              <Globe className="mx-1.5 hidden h-3.5 w-3.5 text-cyan-400 sm:block" aria-hidden="true" />
+              {LANG_OPTIONS.map((code) => {
+                const active = lang === code;
+                return (
                   <button
-                    key={item.category}
+                    key={code}
                     type="button"
-                    role="menuitem"
-                    onClick={() => handleCategoryClick(item.category)}
-                    className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-right text-sm font-medium text-slate-200 transition-colors hover:bg-amber-500/12 hover:text-amber-200 cursor-pointer"
+                    onClick={() => onChangeLang(code)}
+                    aria-pressed={active}
+                    className={`rounded-lg px-2 py-1 text-[11px] font-extrabold tracking-wide transition-all sm:px-2.5 sm:text-xs ${
+                      active
+                        ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 shadow-[0_0_14px_rgba(245,158,11,0.45)]'
+                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                    }`}
                   >
-                    <span>{item.label}</span>
-                    <span className="text-xs text-amber-400/80">←</span>
+                    {LANG_META[code].shortLabel}
                   </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
 
+            {/* Direct Call / WhatsApp Action */}
             <a
-              href="#about"
-              className="py-2 transition-colors hover:text-amber-300 whitespace-nowrap shrink-0"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t(UI_TEXT.whatsappLabel, lang)}
+              className="btn-shimmer inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-amber-500/45 bg-gradient-to-r from-amber-500/20 to-cyan-500/15 px-2.5 text-xs font-extrabold text-amber-200 transition hover:border-amber-400 hover:from-amber-500 hover:to-orange-600 hover:text-slate-950 sm:h-10 sm:px-3.5"
             >
-              درباره اسکوپان
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span className="hidden xl:inline">{t(UI_TEXT.directCallLabel, lang)}</span>
             </a>
-            <a
-              href="#guide"
-              className="py-2 transition-colors hover:text-amber-300 whitespace-nowrap shrink-0"
-            >
-              راهنمای انتخاب و اجرا
-            </a>
-            <a
-              href="#contact"
-              className="py-2 transition-colors hover:text-amber-300 whitespace-nowrap shrink-0"
-            >
-              تماس با ما و ثبت سفارش
-            </a>
-          </nav>
 
-          {/* Action Controls */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              aria-label="جستجو در محصولات"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-200 transition-all hover:border-cyan-400/60 hover:bg-slate-800/90 hover:text-cyan-200 cursor-pointer"
-            >
-              <Search className="h-4 w-4" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenQuote}
-              className="btn-shimmer relative inline-flex h-10 items-center gap-2 rounded-xl border border-amber-400/45 bg-gradient-to-l from-amber-500 to-orange-600 px-3.5 text-xs font-bold text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.32)] transition-all hover:shadow-[0_0_32px_rgba(245,158,11,0.55)] active:scale-[0.97] sm:px-4 sm:text-sm whitespace-nowrap cursor-pointer"
-            >
-              <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">لیست استعلام قیمت</span>
-              <span className="sm:hidden">استعلام</span>
-              <span
-                key={quoteCount}
-                data-testid="quote-count-badge"
-                className="inline-flex min-w-6 items-center justify-center rounded-md bg-slate-950/90 px-1.5 py-0.5 text-xs font-extrabold text-amber-300 tabular-nums transition-transform duration-200"
-              >
-                {toPersianDigits(quoteCount)}
-              </span>
-            </button>
-
+            {/* Mobile Menu Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? 'بستن منو' : 'باز کردن منو'}
+              aria-label={t(UI_TEXT.nav.menuAria, lang)}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-200 transition-colors hover:border-amber-400/60 lg:hidden cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 transition hover:border-amber-400 hover:text-white lg:hidden sm:h-10 sm:w-10"
             >
-              {mobileMenuOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
-              ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
-              )}
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu Drawer */}
+        {/* Mobile Slide-Down Drawer */}
         <div
-          className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
-            mobileMenuOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          className={`grid overflow-hidden transition-all duration-300 lg:hidden ${
+            mobileMenuOpen ? 'grid-rows-[1fr] border-t border-slate-800/80' : 'grid-rows-[0fr]'
           }`}
         >
-          <div className="overflow-hidden border-t border-slate-800/80 bg-[#070C1A]/98 backdrop-blur-xl">
-            <nav aria-label="منوی موبایل" className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
-              <a
-                href="#hero"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/80"
-              >
-                صفحه اصلی
-              </a>
-              <div className="my-1 rounded-xl border border-slate-800/90 bg-slate-900/50 p-2">
-                <div className="px-2 py-1 text-xs font-semibold text-amber-400">دسته‌بندی محصولات</div>
-                {PRODUCT_DROPDOWN_LINKS.map((item) => (
-                  <button
-                    key={item.category}
-                    type="button"
-                    onClick={() => handleCategoryClick(item.category)}
-                    className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-right text-sm text-slate-200 hover:bg-amber-500/10 hover:text-amber-200"
-                  >
-                    <span>{item.label}</span>
-                  </button>
-                ))}
+          <div className="min-h-0 bg-[#070D1C]/95 px-4">
+            <div className="flex flex-col gap-1 py-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-200 transition hover:bg-slate-800/80 hover:text-amber-300"
+                >
+                  {link.label}
+                </a>
+              ))}
+
+              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-800/80 pt-3">
+                <a
+                  href={`tel:${CONTACT_CONFIG.phoneHref}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-bold text-slate-200"
+                >
+                  <Phone className="h-4 w-4 text-amber-400" />
+                  <span dir="ltr">{t(CONTACT_CONFIG.phoneDisplay, lang)}</span>
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-2.5 text-xs font-extrabold text-slate-950"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{t(UI_TEXT.whatsappLabel, lang)}</span>
+                </a>
               </div>
-              <a
-                href="#about"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/80"
-              >
-                درباره اسکوپان
-              </a>
-              <a
-                href="#guide"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/80"
-              >
-                راهنمای انتخاب و اجرا
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/80"
-              >
-                تماس با ما و ثبت سفارش
-              </a>
-            </nav>
+            </div>
           </div>
         </div>
-      </header>
-    </>
+      </nav>
+    </header>
   );
 }
-
