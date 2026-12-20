@@ -110,7 +110,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
               </div>
             </Reveal>
 
-            {/* Key Direct Factory Highlights */}
+            {/* Key Factory Highlights */}
             <Reveal delayMs={250}>
               <div className="mt-9 grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-7 sm:grid-cols-3">
                 <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-3.5">
@@ -266,7 +266,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
                           stroke="#1E293B"
                         />
 
-                        {/* Architectural Stone Facade Slab (Floating Upper Plane) */}
+                        {/* Architectural Stone Panel (Floating Upper Plane) */}
                         <g transform="translate(0, 62)">
                           <polygon
                             points="58,92 206,32 362,88 214,150"
@@ -412,11 +412,11 @@ export function HeroSection({ lang }: HeroSectionProps) {
                     </div>
                     <div className="rounded-lg bg-slate-900/80 px-2 py-2 text-amber-300">
                       <span className="mb-1 block h-1 w-8 mx-auto rounded-full bg-amber-400" />
-                      {t(UI_TEXT.hero.layerClamp, lang)}
+                      {t(UI_TEXT.hero.layerBrick, lang)}
                     </div>
                     <div className="rounded-lg bg-slate-900/80 px-2 py-2 text-cyan-300">
                       <span className="mb-1 block h-1 w-8 mx-auto rounded-full bg-cyan-400" />
-                      {t(UI_TEXT.hero.layerMortar, lang)}
+                      {t(UI_TEXT.hero.layerCeramic, lang)}
                     </div>
                   </div>
                 </div>

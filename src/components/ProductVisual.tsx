@@ -139,9 +139,9 @@ export function ProductVisual({ visualId, name, className = '' }: ProductVisualP
           </g>
         )}
 
-        {visualId === 'slab-heavy-escoopan' && (
+        {visualId === 'heavy-stone-escoopan' && (
           <g>
-            {/* Heavy-Duty Structural Slab Clamp with Central Stiffening Rib */}
+            {/* Heavy-Duty Structural Stone Clamp with Central Stiffening Rib */}
             <polygon
               points="72,118 172,62 246,96 146,152"
               fill={`url(#steel-${visualId})`}

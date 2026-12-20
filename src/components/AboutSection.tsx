@@ -18,11 +18,11 @@ export function AboutSection({ lang }: AboutSectionProps) {
       address: t(UI_TEXT.about.headOfficeAddress, lang),
     },
     {
-      id: 'workshop',
+      id: 'factory',
       icon: Factory,
       accent: 'cyan' as const,
-      title: t(UI_TEXT.about.workshopTitle, lang),
-      address: t(UI_TEXT.about.workshopAddress, lang),
+      title: t(UI_TEXT.about.factoryTitle, lang),
+      address: t(UI_TEXT.about.factoryAddress, lang),
     },
     {
       id: 'shipping',

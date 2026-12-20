@@ -25,10 +25,10 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
 
   const whatsappHref = buildWhatsappUrl(
     lang === 'en'
-      ? 'Hello ESCOOPAN sales team, I would like to inquire about your facade clamps.'
+      ? 'Hello ESCOOPAN sales team, I would like to inquire about your galvanized facade clamps.'
       : lang === 'ar'
-      ? 'مرحباً فريق مبيعات اسكوبان، أرغب في الاستفسار عن مشابك الواجهات.'
-      : 'سلام، برای مشاوره و سفارش مستقیم محصولات اسکوپان تماس می‌گیرم.'
+      ? 'مرحباً فريق مبيعات اسكوبان، أرغب في الاستفسار عن مشابك الواجهات المجلفنة.'
+      : 'سلام، برای مشاوره و خرید اسکوپ گالوانیزه اسکوپان تماس می‌گیرم.'
   );
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -102,10 +102,10 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
                         <Factory className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" />
                         <div>
                           <p className="text-xs font-bold text-cyan-300">
-                            {t(UI_TEXT.about.workshopTitle, lang)}
+                            {t(UI_TEXT.about.factoryTitle, lang)}
                           </p>
                           <p className="mt-1 text-sm text-slate-200">
-                            {t(UI_TEXT.about.workshopAddress, lang)}
+                            {t(UI_TEXT.about.factoryAddress, lang)}
                           </p>
                         </div>
                       </div>
@@ -347,9 +347,9 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
                   <Factory className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
                   <span>
                     <strong className="text-slate-200">
-                      {t(UI_TEXT.about.workshopTitle, lang)}:{' '}
+                      {t(UI_TEXT.about.factoryTitle, lang)}:{' '}
                     </strong>
-                    {t(UI_TEXT.about.workshopAddress, lang)}
+                    {t(UI_TEXT.about.factoryAddress, lang)}
                   </span>
                 </li>
                 <li className="flex items-center gap-2">

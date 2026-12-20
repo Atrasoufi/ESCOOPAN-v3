@@ -5,7 +5,7 @@ export type ApplicationCategory = 'all' | 'stone' | 'brick' | 'ceramic' | 'acces
 export type ProductVisualId =
   | 'butterfly-escoopan'
   | 'z-escoopan'
-  | 'slab-heavy-escoopan'
+  | 'heavy-stone-escoopan'
   | 'linear-escoopan'
   | 'wire-escoopan'
   | 'flat-escoopan'
@@ -39,32 +39,32 @@ export const PRODUCTS: Product[] = [
     visualId: 'butterfly-escoopan',
     code: 'ESC-BF-01',
     name: {
-      fa: 'اسکوپ پروانه‌ای سنگ اسکوپان',
+      fa: 'اسکوپ پروانه‌ای سنگ نما اسکوپان',
       en: 'ESCOOPAN Butterfly Stone Clamp',
-      ar: 'مشبك الفراشة للحجر اسكوبان',
+      ar: 'مشبك الفراشة لحجر الواجهات اسكوبان',
     },
     subtitle: {
-      fa: 'تولید اختصاصی کارگاه اراک • گالوانیزه گرم تقویت‌شده',
-      en: 'Arak Factory Exclusive • Reinforced Hot-Dip Galvanized',
-      ar: 'إنتاج مصنع أراك الحصري • فولاذ مجلفن مقوى',
+      fa: 'تولید کارخانه اراک • ورق گالوانیزه درجه‌یک',
+      en: 'Arak Factory Production • Grade-A Galvanized Sheet',
+      ar: 'إنتاج مصنع أراك • صاج مجلفن درجة أولى',
     },
     materialTags: [
-      { fa: 'سنگ تراورتن', en: 'Travertine', ar: 'حجر ترافرتين' },
-      { fa: 'مرمریت و گرانیت', en: 'Marble & Granite', ar: 'رخام وجرانيت' },
+      { fa: 'اسکوپ سنگ نما', en: 'Stone Facade Clamp', ar: 'مشبك حجر الواجهات' },
+      { fa: 'ورق گالوانیزه', en: 'Galvanized Sheet', ar: 'صاج مجلفن' },
     ],
     summary: {
-      fa: 'پرکاربردترین اسکوپ مهندسی اسکوپان با بال‌های موج‌دار و زبانه شیارگیر دقیق؛ ایجاد درگیری مکانیکی حداکثری در ملات برای جلوگیری قطعی از جداشدگی سنگ نما.',
-      en: 'Our flagship stamped butterfly clamp engineered with corrugated mortar wings and a precision kerf tongue to permanently lock natural facade stone against wind and seismic pull-out.',
-      ar: 'المشبك الهندسي الأكثر استخداماً من اسكوبان بأجنحة متموجة ولسان تثبيت دقيق يمنح تماسكاً ميكانيكياً فائقاً داخل المونة لمنع انفصال حجر الواجهة.',
+      fa: 'بهترین گزینه برای خرید اسکوپ گالوانیزه سنگ تراورتن، مرمریت و گرانیت؛ طراحی بال‌های موج‌دار و زبانه شیارگیر دقیق در اسکوپ پروانه‌ای اسکوپان قفل مکانیکی پایداری در ملات ایجاد می‌کند.',
+      en: 'Engineered galvanized butterfly clamp for travertine, marble, and granite stone facades. Corrugated wings and a precision kerf tongue deliver permanent mechanical locking inside mortar.',
+      ar: 'الخيار الأمثل لمشابك الفراشة المجلفنة لحجر الترافرتين والرخام والجرانيت؛ أجنحة متموجة ولسان دقيق يمنحان تثبيتاً ميكانيكياً دائماً داخل المونة.',
     },
     highlights: [
       {
-        fa: 'ورق گالوانیزه گرم درجه‌یک با پوشش روی مقاوم در برابر قلیائیت ملات',
-        en: 'Grade-A hot-dip galvanized zinc coating resistant to alkaline cement mortar',
-        ar: 'صفائح مجلفنة على الساخن عالية الجودة مقاومة لقلوية المونة الإسمنتية',
+        fa: 'تولیدشده از ورق گالوانیزه درجه‌یک مقاوم در برابر رطوبت و قلیائیت ملات',
+        en: 'Stamped from Grade-A galvanized sheet resistant to moisture and alkaline mortar',
+        ar: 'مصنوع من صاج مجلفن درجة أولى مقاوم لرطوبة وقلوية المونة الإسمنتية',
       },
       {
-        fa: 'طراحی بال‌های سوراخ‌دار جهت افزایش قفل مکانیکی داخل ملات پشت سنگ',
+        fa: 'طراحی بال‌های سوراخ‌دار جهت افزایش درگیری مکانیکی داخل ملات پشت سنگ',
         en: 'Perforated interlocking wings maximize mechanical anchor hold in backing mortar',
         ar: 'أجنحة مثقبة تزيد من قوة التشابك الميكانيكي داخل المونة خلف الحجر',
       },
@@ -77,22 +77,22 @@ export const PRODUCTS: Product[] = [
     specs: [
       {
         label: { fa: 'برند و تولیدکننده', en: 'Manufacturer', ar: 'الشركة المصنعة' },
-        value: { fa: 'تولید اختصاصی اسکوپان (اراک)', en: 'Exclusive ESCOOPAN Plant (Arak)', ar: 'إنتاج حصري لمصنع اسكوبان (أراك)' },
+        value: { fa: 'کارخانه اسکوپان (شهرک صنعتی حاجی‌آباد اراک)', en: 'ESCOOPAN Factory (Hajiabad Industrial Town, Arak)', ar: 'مصنع اسكوبان (المدينة الصناعية حاجي آباد، أراك)' },
       },
       {
-        label: { fa: 'جنس متریال', en: 'Alloy / Material', ar: 'نوع المادة' },
-        value: { fa: 'ورق گالوانیزه گرم درجه‌یک (G90)', en: 'Grade-A Hot-Dip Galvanized Steel (G90)', ar: 'فولاذ مجلفن على الساخن درجة أولى (G90)' },
+        label: { fa: 'جنس متریال', en: 'Material', ar: 'نوع المادة' },
+        value: { fa: 'ورق گالوانیزه درجه‌یک', en: 'Grade-A Galvanized Sheet', ar: 'صاج مجلفن درجة أولى' },
       },
       {
         label: { fa: 'ضخامت ورق', en: 'Sheet Thickness', ar: 'سماكة الصفيحة' },
-        value: { fa: '۰.۸ تا ۱.۰ میلی‌متر (استاندارد سنگین)', en: '0.8 – 1.0 mm (Heavy Gauge)', ar: '٠.٨ إلى ١.٠ ملم (سماكة ثقيلة)' },
+        value: { fa: '۰.۸ تا ۱.۰ میلی‌متر استاندارد', en: '0.8 – 1.0 mm Standard Gauge', ar: '٠.٨ إلى ١.٠ ملم قياسية' },
       },
       {
         label: { fa: 'کاربرد توصیه‌شده', en: 'Recommended Application', ar: 'التطبيق الموصى به' },
-        value: { fa: 'سنگ نمای عرض ۳۰ تا ۶۰ سانتی‌متر', en: 'Stone slabs 30 – 60 cm wide', ar: 'ألواح حجرية بعرض ٣٠ إلى ٦٠ سم' },
+        value: { fa: 'سنگ نمای عرض ۳۰ تا ۶۰ سانتی‌متر', en: 'Facade stones 30 – 60 cm wide', ar: 'حجر الواجهات بعرض ٣٠ إلى ٦٠ سم' },
       },
       {
-        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'التعبئة القياسية' },
+        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
         value: { fa: 'کارتن ۵۰۰ و ۱۰۰۰ عددی مقاوم', en: 'Heavy-duty 500 & 1,000 pcs cartons', ar: 'كرتون متين سعة ٥٠٠ و١٠٠٠ قطعة' },
       },
     ],
@@ -109,18 +109,18 @@ export const PRODUCTS: Product[] = [
       ar: 'مشبك Z الهندسي اسكوبان',
     },
     subtitle: {
-      fa: 'خمکاری زاویه‌دقیق برای لبه‌ها، قرنیزها و درپوش‌های نما',
-      en: 'Precision-Bent Profile for Copings, Soffits & Edges',
-      ar: 'انحناء هندسي دقيق للحواف والعتبات والكرانيش',
+      fa: 'خمکاری زاویه‌دقیق برای لبه‌ها، قرنیزها و درپوش‌های سنگ نما',
+      en: 'Precision-Bent Profile for Copings, Soffits & Stone Edges',
+      ar: 'انحناء هندسي دقيق للحواف والعتبات والكرانيش الحجرية',
     },
     materialTags: [
       { fa: 'سنگ گرانیت و بازالت', en: 'Granite & Basalt', ar: 'جرانيت وبازلت' },
-      { fa: 'قرنیز و نبشی نما', en: 'Copings & Corners', ar: 'حواف وزوايا الواجهة' },
+      { fa: 'ورق گالوانیزه', en: 'Galvanized Sheet', ar: 'صاج مجلفن' },
     ],
     summary: {
-      fa: 'اسکوپ پله‌ای Z اسکوپان با تحمل بار برشی و کششی بالا، مخصوص سنگ‌های با جذب آب پایین (گرانیت و بازالت)، پیشانی طبقات و سنگ‌های درپوش نما.',
-      en: 'Stepped Z-profile structural clamp with high shear resistance, ideal for dense low-porosity stones (granite, basalt), floor fascias, and stone soffit returns.',
-      ar: 'مشبك متدرج بشكل Z بمقاومة قص وسحب عالية، مثالي للأحجار قليلة الامتصاص كالجرانيت والبازلت والواجهات المعلقة والزوايا.',
+      fa: 'اسکوپ پله‌ای Z اسکوپان با ورق گالوانیزه ضخیم و تحمل بار برشی بالا، انتخاب تخصصی برای مهار سنگ نما با جذب آب پایین مثل گرانیت، پیشانی طبقات و سنگ‌های درپوش.',
+      en: 'Stepped Z-profile galvanized clamp with high shear resistance, ideal for dense stone facades such as granite and basalt, floor fascias, and stone copings.',
+      ar: 'مشبك متدرج بشكل Z من الصاج المجلفن بمقاومة قص عالية، مثالي لتثبيت حجر الواجهات الكثيف كالجرانيت والبازلت والكرانيش والحواف.',
     },
     highlights: [
       {
@@ -134,19 +134,19 @@ export const PRODUCTS: Product[] = [
         ar: 'فتحات قفل مزدوجة للتثبيت الآمن بالهيكل المعدني أو المونة',
       },
       {
-        fa: 'عرضه در دو گرید گالوانیزه ضخیم و استیل ۳۰۴ ضدزنگ',
-        en: 'Available in heavy galvanized steel and corrosion-proof 304 stainless steel',
-        ar: 'متوفر بخيارين: فولاذ مجلفن سميك وستانلس ستيل ٣٠٤ المقاوم للصدأ',
+        fa: 'ساخته‌شده از ورق گالوانیزه ضدخوردگی با زاویه خم یکنواخت',
+        en: 'Fabricated from corrosion-resistant galvanized sheet with uniform bends',
+        ar: 'مصنوع من صاج مجلفن مقاوم للتآكل بانحناءات هندسية موحدة',
       },
     ],
     specs: [
       {
         label: { fa: 'برند و تولیدکننده', en: 'Manufacturer', ar: 'الشركة المصنعة' },
-        value: { fa: 'تولید اختصاصی اسکوپان (اراک)', en: 'Exclusive ESCOOPAN Plant (Arak)', ar: 'إنتاج حصري لمصنع اسكوبان (أراك)' },
+        value: { fa: 'کارخانه اسکوپان (شهرک صنعتی حاجی‌آباد اراک)', en: 'ESCOOPAN Factory (Hajiabad Industrial Town, Arak)', ar: 'مصنع اسكوبان (المدينة الصناعية حاجي آباد، أراك)' },
       },
       {
-        label: { fa: 'جنس متریال', en: 'Alloy / Material', ar: 'نوع المادة' },
-        value: { fa: 'گالوانیزه سنگین / استیل ۳۰۴ نگیر', en: 'Heavy Galvanized / 304 Stainless Steel', ar: 'فولاذ مجلفن ثقيل / ستانلس ستيل ٣٠٤' },
+        label: { fa: 'جنس متریال', en: 'Material', ar: 'نوع المادة' },
+        value: { fa: 'ورق گالوانیزه درجه‌یک', en: 'Grade-A Galvanized Sheet', ar: 'صاج مجلفن درجة أولى' },
       },
       {
         label: { fa: 'ضخامت ورق', en: 'Sheet Thickness', ar: 'سماكة الصفيحة' },
@@ -157,72 +157,72 @@ export const PRODUCTS: Product[] = [
         value: { fa: 'مناسب سنگ‌های سنگین و نمای مرتفع', en: 'Rated for heavy stone & high-rise facades', ar: 'مصمم للأحجار الثقيلة وواجهات الأبراج' },
       },
       {
-        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'التعبئة القياسية' },
+        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
         value: { fa: 'بسته‌های ۲۵۰ و ۵۰۰ عددی', en: '250 & 500 pcs reinforced boxes', ar: 'عبوات مقواة سعة ٢٥٠ و٥٠٠ قطعة' },
       },
     ],
   },
   {
-    id: 'escoopan-slab-heavy',
+    id: 'escoopan-heavy-stone',
     brand: 'ESCOOPAN',
     category: 'stone',
-    visualId: 'slab-heavy-escoopan',
-    code: 'ESC-SL-03',
+    visualId: 'heavy-stone-escoopan',
+    code: 'ESC-HS-03',
     name: {
-      fa: 'اسکوپ سنگین اسلب نما اسکوپان',
-      en: 'ESCOOPAN Heavy Facade Slab Clamp',
-      ar: 'مشبك الألواح الحجرية الثقيلة اسكوبان',
+      fa: 'اسکوپ سنگین سنگ نما اسکوپان',
+      en: 'ESCOOPAN Heavy-Duty Stone Clamp',
+      ar: 'مشبك حجر الواجهات الثقيل اسكوبان',
     },
     subtitle: {
-      fa: 'مخصوص اسلب‌های سنگ طبیعی ابعاد بزرگ و پروژه‌های لوکس',
-      en: 'Engineered for Oversized Natural Stone Slabs & Towers',
-      ar: 'مصمم لألواح الحجر الطبيعي العملاقة والمشاريع الفاخرة',
+      fa: 'مخصوص سنگ‌های ضخیم، نماهای رومی و سازه‌های بلندمرتبه',
+      en: 'Engineered for Thick Facade Stones & High-Rise Buildings',
+      ar: 'مصمم للأحجار السميكة والواجهات الكلاسيكية والأبراج',
     },
     materialTags: [
-      { fa: 'اسلب سنگ ابعاد بزرگ', en: 'Oversized Stone Slabs', ar: 'ألواح حجر كبيرة' },
+      { fa: 'سنگ نمای سنگین', en: 'Heavy Facade Stone', ar: 'حجر واجهات ثقيل' },
       { fa: 'نمای برج و لابی', en: 'High-Rise & Lobby', ar: 'واجهات الأبراج والمداخل' },
     ],
     summary: {
-      fa: 'اسکوپ فوق‌سنگین اسکوپان با ریب تقویتی مرکزی و قفل دوگانه؛ طراحی‌شده برای توزیع یکنواخت وزن در اسلب‌های سنگی ضخیم و نماهای رومی و مدرن مرتفع.',
-      en: 'Extra-heavy ESCOOPAN clamp featuring a central stiffening rib and dual locking lugs, built to safely distribute dead loads on thick architectural stone slabs.',
-      ar: 'مشبك فائق التحمل من اسكوبان مع ضلع تقوية مركزي وقفل مزدوج لتوزيع وزن الألواح الحجرية السميكة بأمان تام في الواجهات العالية.',
+      fa: 'اسکوپ فوق‌سنگین اسکوپان با ریب تقویتی مرکزی و قفل دوگانه؛ مناسب خرید اسکوپ گالوانیزه برای سنگ‌های ابعاد بزرگ، ستون‌ها و نماهای کلاسیک و مدرن مرتفع.',
+      en: 'Heavy-duty galvanized clamp featuring a central stiffening rib and dual locking lugs, built to evenly distribute dead loads for large facade stones and towers.',
+      ar: 'مشبك فائق التحمل من اسكوبان مع ضلع تقوية مركزي وقفل مزدوج لتوزيع وزن الأحجار الكبيرة والسميكة بأمان تام في الواجهات العالية.',
     },
     highlights: [
       {
-        fa: 'ریب تقویتی پرس‌شده جهت حذف خمش زیر بار سنگ‌های اسلب سنگین',
-        en: 'Stamped central reinforcement rib prevents deflection under heavy slab loads',
-        ar: 'ضلع تقوية مركزي مكبوس يمنع الانحناء تحت وزن الألواح الثقيلة',
+        fa: 'ریب تقویتی پرس‌شده جهت حذف خمش زیر بار سنگ‌های نمای سنگین',
+        en: 'Stamped central reinforcement rib prevents deflection under heavy stone loads',
+        ar: 'ضلع تقوية مركزي مكبوس يمنع الانحناء تحت وزن الأحجار الثقيلة',
       },
       {
-        fa: 'پوشش ضدخوردگی مضاعف مناسب اقلیم‌های مرطوب و ساحلی',
-        en: 'Enhanced anti-corrosion alloy suitable for coastal and humid climates',
-        ar: 'حماية مضاعفة ضد التآكل مناسبة للأجواء الرطبة والساحلية',
+        fa: 'پوشش مقاوم ورق گالوانیزه مناسب اقلیم‌های مرطوب و ساحلی',
+        en: 'Protective galvanized sheet coating suitable for coastal and humid climates',
+        ar: 'طلاء صاج مجلفن مقاوم للتآكل ومناسب للأجواء الرطبة والساحلية',
       },
       {
-        fa: 'مورد تأیید مهندسان ناظر در پروژه‌های برج و تجاری شاخص',
-        en: 'Specified by Grade-1 supervising engineers on landmark towers',
-        ar: 'معتمد من المهندسين المشرفين في أبرز مشاريع الأبراج والمجمعات',
+        fa: 'مورد تأیید مهندسان ناظر و استادکاران در نماهای تجاری شاخص',
+        en: 'Trusted by supervising engineers and master craftsmen on landmark facades',
+        ar: 'معتمد من المهندسين والفنيين في أبرز الواجهات التجارية والسكنية',
       },
     ],
     specs: [
       {
         label: { fa: 'برند و تولیدکننده', en: 'Manufacturer', ar: 'الشركة المصنعة' },
-        value: { fa: 'تولید اختصاصی اسکوپان (اراک)', en: 'Exclusive ESCOOPAN Plant (Arak)', ar: 'إنتاج حصري لمصنع اسكوبان (أراك)' },
+        value: { fa: 'کارخانه اسکوپان (شهرک صنعتی حاجی‌آباد اراک)', en: 'ESCOOPAN Factory (Hajiabad Industrial Town, Arak)', ar: 'مصنع اسكوبان (المدينة الصناعية حاجي آباد، أراك)' },
       },
       {
-        label: { fa: 'جنس متریال', en: 'Alloy / Material', ar: 'نوع المادة' },
-        value: { fa: 'استیل ۳۰۴ نگیر / گالوانیزه سنگین', en: '304 Stainless / Heavy Galvanized Steel', ar: 'ستانلس ستيل ٣٠٤ / مجلفن ثقيل' },
+        label: { fa: 'جنس متریال', en: 'Material', ar: 'نوع المادة' },
+        value: { fa: 'ورق گالوانیزه درجه‌یک', en: 'Grade-A Galvanized Sheet', ar: 'صاج مجلفن درجة أولى' },
       },
       {
         label: { fa: 'ضخامت ورق', en: 'Sheet Thickness', ar: 'سماكة الصفيحة' },
-        value: { fa: '۱.۲۵ تا ۱.۵ میلی‌متر تقویت‌شده', en: '1.25 – 1.5 mm Reinforced', ar: '١.٢٥ إلى ١.٥ ملم مقواة' },
+        value: { fa: '۱.۲۵ تا ۱.۵ میلی‌متر مهندسی', en: '1.25 – 1.5 mm Reinforced', ar: '١.٢٥ إلى ١.٥ ملم مقواة' },
       },
       {
         label: { fa: 'نوع مهار', en: 'Anchoring System', ar: 'نظام التثبيت' },
         value: { fa: 'شیار عمیق + قفل دوگانه در ملات و بکسل', en: 'Deep kerf + dual mortar & wire tie', ar: 'شق عميق + قفل مزدوج بالمونة والكابل' },
       },
       {
-        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'التعبئة القياسية' },
+        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
         value: { fa: 'کارتن ۲۵۰ عددی صادراتی', en: '250 pcs export-grade cartons', ar: 'كرتون تصديري سعة ٢٥٠ قطعة' },
       },
     ],
@@ -234,9 +234,9 @@ export const PRODUCTS: Product[] = [
     visualId: 'linear-escoopan',
     code: 'ESC-LB-04',
     name: {
-      fa: 'اسکوپ خطی و شیاری آجر اسکوپان',
+      fa: 'اسکوپ خطی و شیاری آجر نما اسکوپان',
       en: 'ESCOOPAN Linear Grooved Brick Clamp',
-      ar: 'المشبك الخطي للطوب والآجر اسكوبان',
+      ar: 'المشبك الخطي لآجر الواجهات اسكوبان',
     },
     subtitle: {
       fa: 'طراحی ظریف برای بندکشی تمیز در نماهای آجری مدرن و سنتی',
@@ -244,13 +244,13 @@ export const PRODUCTS: Product[] = [
       ar: 'تصميم رفيع لفواصل نظيفة في واجهات الطوب الحديثة والكلاسيكية',
     },
     materialTags: [
+      { fa: 'اسکوپ آجر نما', en: 'Brick Facade Clamp', ar: 'مشبك آجر الواجهات' },
       { fa: 'آجر نسوز و قزاقی', en: 'Refractory & Qazaqi Brick', ar: 'طوب حراري وكلاسيكي' },
-      { fa: 'تایل و سنگ باریک', en: 'Slim Stone Strips', ar: 'شرائح الحجر الرفيعة' },
     ],
     summary: {
-      fa: 'اسکوپ خطی باریک با ریب طولی و قلاب انتهایی دقیق؛ بدون ایجاد ضخامت اضافه در بندکشی، آجرهای نسوز و نما را به شکل کاملاً ایمن مهار می‌کند.',
-      en: 'Low-profile linear clamp with an embossed stiffening spine and bent rear hook that anchors refractory and facing bricks cleanly within narrow mortar joints.',
-      ar: 'مشبك خطي نحيف مع عصب تقوية طولي وخطاف خلفي دقيق يثبت الطوب الحراري وطوب الواجهات بأمان تام دون تشويه سماكة الفواصل.',
+      fa: 'اسکوپ آجر نما مدل خطی با ورق گالوانیزه باریک، ریب طولی و قلاب انتهایی دقیق؛ بدون ایجاد ضخامت اضافه در بندکشی، آجرهای نسوز، شاموتی و رستیک را ایمن مهار می‌کند.',
+      en: 'Low-profile galvanized brick clamp with an embossed stiffening spine and bent rear hook that anchors refractory and facing bricks cleanly within narrow mortar joints.',
+      ar: 'مشبك خطي مجلفن نحيف مع عصب تقوية طولي وخطاف خلفي دقيق يثبت الطوب الحراري وطوب الواجهات بأمان تام دون زيادة سماكة الفواصل.',
     },
     highlights: [
       {
@@ -264,19 +264,19 @@ export const PRODUCTS: Product[] = [
         ar: 'خطاف خلفي بزاوية مدروسة لضمان التثبيت التام داخل المونة',
       },
       {
-        fa: 'تولید مستقیم با دقت ابعادی یکنواخت در تیراژ پروژه‌ای',
-        en: 'Direct high-volume stamping with strict dimensional consistency',
-        ar: 'إنتاج مباشر بدقة أبعاد متجانسة لتغطية المشاريع الكبيرة',
+        fa: 'تولید یکنواخت کارخانه اسکوپان با دقت ابعادی بالا در تیراژ انبوه',
+        en: 'High-volume factory stamping with strict dimensional consistency',
+        ar: 'إنتاج متجانس من مصنع اسكوبان بدقة أبعاد عالية للكميات الكبيرة',
       },
     ],
     specs: [
       {
         label: { fa: 'برند و تولیدکننده', en: 'Manufacturer', ar: 'الشركة المصنعة' },
-        value: { fa: 'تولید اختصاصی اسکوپان (اراک)', en: 'Exclusive ESCOOPAN Plant (Arak)', ar: 'إنتاج حصري لمصنع اسكوبان (أراك)' },
+        value: { fa: 'کارخانه اسکوپان (شهرک صنعتی حاجی‌آباد اراک)', en: 'ESCOOPAN Factory (Hajiabad Industrial Town, Arak)', ar: 'مصنع اسكوبان (المدينة الصناعية حاجي آباد، أراك)' },
       },
       {
-        label: { fa: 'جنس متریال', en: 'Alloy / Material', ar: 'نوع المادة' },
-        value: { fa: 'ورق گالوانیزه ضدزنگ درجه‌یک', en: 'Grade-A Rust-Resistant Galvanized Steel', ar: 'فولاذ مجلفن مقاوم للصدأ درجة أولى' },
+        label: { fa: 'جنس متریال', en: 'Material', ar: 'نوع المادة' },
+        value: { fa: 'ورق گالوانیزه درجه‌یک', en: 'Grade-A Galvanized Sheet', ar: 'صاج مجلفن درجة أولى' },
       },
       {
         label: { fa: 'ضخامت ورق', en: 'Sheet Thickness', ar: 'سماكة الصفيحة' },
@@ -287,7 +287,7 @@ export const PRODUCTS: Product[] = [
         value: { fa: 'انواع آجر نسوز، شاموتی، رستیک و پلاک باریک', en: 'Refractory, chamotte, rustic brick & slim strips', ar: 'الطوب الحراري والريستيك وشرائح الحجر' },
       },
       {
-        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'التعبئة القياسية' },
+        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
         value: { fa: 'کارتن ۱۰۰۰ عددی', en: '1,000 pcs cartons', ar: 'كرتون سعة ١٠٠٠ قطعة' },
       },
     ],
@@ -299,32 +299,32 @@ export const PRODUCTS: Product[] = [
     visualId: 'wire-escoopan',
     code: 'ESC-WB-05',
     name: {
-      fa: 'اسکوپ فنری استیل آجر اسکوپان',
-      en: 'ESCOOPAN Stainless Spring Brick Clamp',
-      ar: 'مشبك الآجر الزنبركي ستانلس اسكوبان',
+      fa: 'اسکوپ مفتولی گالوانیزه آجر اسکوپان',
+      en: 'ESCOOPAN Galvanized Wire Brick Clamp',
+      ar: 'مشبك الآجر السلكي المجلفن اسكوبان',
     },
     subtitle: {
-      fa: 'مفتول فنری استیل ۳۰۴ با نصب سریع برای آجر شیاردار و تایل نما',
-      en: '304 Stainless Spring Wire for Rapid Slotted Brick Anchoring',
-      ar: 'سلك زنبركي ستانلس ستيل ٣٠٤ للتركيب السريع للآجر المشقوق',
+      fa: 'مفتول گالوانیزه فنری با نصب سریع برای آجر شیاردار و سفال نما',
+      en: 'Spring Galvanized Wire for Rapid Slotted Brick Anchoring',
+      ar: 'سلك مجلفن مرن للتركيب السريع للآجر المشقوق والتيراكوتا',
     },
     materialTags: [
       { fa: 'آجر شیاردار و سفالی', en: 'Slotted & Terracotta Brick', ar: 'طوب مشقوق وتيراكوتا' },
-      { fa: 'مناطق مرطوب', en: 'Humid Climates', ar: 'المناطق الرطبة' },
+      { fa: 'مقاوم در برابر رطوبت', en: 'Moisture Resistant', ar: 'مقاوم للرطوبة' },
     ],
     summary: {
-      fa: 'اسکوپ مفتولی فنری تولید اختصاصی اسکوپان از استیل ۳۰۴ نگیر؛ با خاصیت ارتجاعی کالیبره‌شده که بدون ایجاد تنش ترک در آجر، قفل مکانیکی پایداری ایجاد می‌کند.',
-      en: 'Precision-formed 304 stainless spring wire clamp with calibrated tension that locks slotted bricks and terracotta panels securely without inducing cracking stress.',
-      ar: 'مشبك سلكي زنبركي حصري من اسكوبان مصنوع من ستانلس ستيل ٣٠٤ بمرونة معايرة توفر تثبيتاً قوياً دون التسبب بتشقق الطوب.',
+      fa: 'اسکوپ آجر نما مدل مفتولی از مفتول گالوانیزه مقاوم در برابر خوردگی؛ با خاصیت ارتجاعی کالیبره‌شده که بدون ایجاد ترک در آجر، قفل مکانیکی ایمن و سریعی می‌سازد.',
+      en: 'Precision-formed galvanized spring wire clamp with calibrated tension that locks slotted bricks and terracotta panels securely without cracking stress.',
+      ar: 'مشبك آجر سلكي مصنوع من سلك مجلفن مقاوم للتآكل بمرونة معايرة توفر تثبيتاً ميكانيكياً آمناً وسريعاً دون التسبب بتشقق الطوب.',
     },
     highlights: [
       {
-        fa: 'ضدزنگ کامل (استیل ۳۰۴) مناسب اقلیم‌های بارانی و رطوبت بالا',
-        en: '100% rust-proof 304 stainless steel for rainy and high-humidity regions',
-        ar: 'مقاوم تماماً للصدأ (ستانلس ستيل ٣٠٤) ومثالي للأجواء الماطرة والرطبة',
+        fa: 'پوشش گالوانیزه استاندارد مقاوم در برابر رطوبت و زنگ‌زدگی',
+        en: 'Standard galvanized coating resistant to moisture and rust',
+        ar: 'طلاء جلفنة معياري مقاوم للرطوبة والصدأ',
       },
       {
-        fa: 'سرعت اجرای بسیار بالا بدون نیاز به چسب اضافه در شیارهای استاندارد',
+        fa: 'سرعت اجرای بسیار بالا در شیارهای استاندارد آجر نسوز و نما',
         en: 'Ultra-fast snap-fit installation in standard factory brick slots',
         ar: 'سرعة تركيب عالية جداً بتثبيت مباشر في شقوق الآجر القياسية',
       },
@@ -337,11 +337,11 @@ export const PRODUCTS: Product[] = [
     specs: [
       {
         label: { fa: 'برند و تولیدکننده', en: 'Manufacturer', ar: 'الشركة المصنعة' },
-        value: { fa: 'تولید اختصاصی اسکوپان (اراک)', en: 'Exclusive ESCOOPAN Plant (Arak)', ar: 'إنتاج حصري لمصنع اسكوبان (أراك)' },
+        value: { fa: 'کارخانه اسکوپان (شهرک صنعتی حاجی‌آباد اراک)', en: 'ESCOOPAN Factory (Hajiabad Industrial Town, Arak)', ar: 'مصنع اسكوبان (المدينة الصناعية حاجي آباد، أراك)' },
       },
       {
-        label: { fa: 'جنس مفتول', en: 'Wire Grade', ar: 'نوع السلك' },
-        value: { fa: 'مفتول فنری استیل ۳۰۴ نگیر', en: '304 Non-Magnetic Stainless Spring Wire', ar: 'سلك زنبركي ستانلس ستيل ٣٠٤' },
+        label: { fa: 'جنس متریال', en: 'Material', ar: 'نوع المادة' },
+        value: { fa: 'مفتول گالوانیزه فنری درجه‌یک', en: 'Grade-A Galvanized Spring Wire', ar: 'سلك مجلفن مرن درجة أولى' },
       },
       {
         label: { fa: 'قطر مفتول', en: 'Wire Diameter', ar: 'قطر السلك' },
@@ -352,7 +352,7 @@ export const PRODUCTS: Product[] = [
         value: { fa: 'آجر نسوز شیاردار، سفال نما و سنگ‌های سبک', en: 'Slotted bricks, terracotta & light stone', ar: 'الطوب المشقوق والتيراكوتا والأحجار الخفيفة' },
       },
       {
-        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'التعبئة القياسية' },
+        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
         value: { fa: 'کارتن ۵۰۰ و ۱۰۰۰ عددی', en: '500 & 1,000 pcs cartons', ar: 'كرتون سعة ٥٠٠ و١٠٠٠ قطعة' },
       },
     ],
@@ -364,23 +364,23 @@ export const PRODUCTS: Product[] = [
     visualId: 'flat-escoopan',
     code: 'ESC-FC-06',
     name: {
-      fa: 'اسکوپ تخت سرامیک پرسلان اسکوپان',
-      en: 'ESCOOPAN Flat Porcelain Slab Clamp',
-      ar: 'المشبك المسطح للسيراميك والبورسلين اسكوبان',
+      fa: 'اسکوپ تخت سرامیک اسکوپان',
+      en: 'ESCOOPAN Flat Ceramic Clamp',
+      ar: 'المشبك المسطح للسيراميك اسكوبان',
     },
     subtitle: {
-      fa: 'صفحه قفل‌دار مشبک ویژه سرامیک‌های پرسلانی و اسلب‌های خشک و دوغابی',
-      en: 'Perforated Grip Plate for Large-Format Porcelain & Ceramic Slabs',
-      ar: 'صفيحة تثبيت مثقبة مخصصة لألواح البورسلين والسيراميك الكبيرة',
+      fa: 'صفحه قفل‌دار مشبک با ورق گالوانیزه ویژه سرامیک پرسلان',
+      en: 'Perforated Galvanized Plate for Porcelain & Ceramic Facades',
+      ar: 'صفيحة مجلفنة مثقبة مخصصة لواجهات السيراميك والبورسلين',
     },
     materialTags: [
+      { fa: 'اسکوپ سرامیک', en: 'Ceramic Clamp', ar: 'مشبك السيراميك' },
       { fa: 'سرامیک پرسلان', en: 'Porcelain Ceramic', ar: 'سيراميك بورسلين' },
-      { fa: 'اسلب ابعاد بزرگ', en: 'Large-Format Slabs', ar: 'ألواح كبيرة المقاس' },
     ],
     summary: {
-      fa: 'مهندسی‌شده ویژه سرامیک‌های پرسلانی با جذب آب نزدیک به صفر؛ سطح تماس گسترده همراه با چسبندگی قفل‌شونده، ایمنی کامل اسلب‌های سرامیکی نما را تضمین می‌کند.',
-      en: 'Specifically engineered for near-zero-porosity porcelain panels. Wide perforated contact plate maximizes adhesive & mechanical interlock for large-format facade tiles.',
-      ar: 'مصمم خصيصاً لألواح البورسلين ذات الامتصاص شبه المعدوم؛ توفر الصفيحة المثقبة الواسعة تماسكاً لاصقاً وميكانيكياً آمناً لواجهات السيراميك الكبيرة.',
+      fa: 'اسکوپ سرامیک تخت با ورق گالوانیزه پانچ‌دار ویژه سرامیک‌های پرسلانی با جذب آب بسیار پایین؛ سطح تماس گسترده همراه با قفل مکانیکی، ایمنی کامل نمای سرامیکی را تضمین می‌کند.',
+      en: 'Engineered galvanized flat clamp for low-porosity porcelain facade tiles. Its wide perforated plate maximizes adhesive and mechanical interlock.',
+      ar: 'مشبك سيراميك مسطح من صاج مجلفن مثقب مخصص لبلاط البورسلين قليل الامتصاص؛ توفر الصفيحة الواسعة تماسكاً لاصقاً وميكانيكياً آمناً.',
     },
     highlights: [
       {
@@ -395,18 +395,18 @@ export const PRODUCTS: Product[] = [
       },
       {
         fa: 'مناسب اجرای نمای سرامیک خشک، ترکیبی و دوغابی با چسب پودری',
-        en: 'Compatible with dry, hybrid, and polymer-mortar facade installations',
+        en: 'Compatible with dry, hybrid, and polymer-mortar ceramic installations',
         ar: 'مناسب للتركيب الجاف والهجين والتركيب باللاصق الإسمنتي البوليمري',
       },
     ],
     specs: [
       {
         label: { fa: 'برند و تولیدکننده', en: 'Manufacturer', ar: 'الشركة المصنعة' },
-        value: { fa: 'تولید اختصاصی اسکوپان (اراک)', en: 'Exclusive ESCOOPAN Plant (Arak)', ar: 'إنتاج حصري لمصنع اسكوبان (أراك)' },
+        value: { fa: 'کارخانه اسکوپان (شهرک صنعتی حاجی‌آباد اراک)', en: 'ESCOOPAN Factory (Hajiabad Industrial Town, Arak)', ar: 'مصنع اسكوبان (المدينة الصناعية حاجي آباد، أراك)' },
       },
       {
-        label: { fa: 'جنس متریال', en: 'Alloy / Material', ar: 'نوع المادة' },
-        value: { fa: 'گالوانیزه سنگین / استیل ۳۰۴', en: 'Heavy Galvanized / 304 Stainless', ar: 'مجلفن ثقيل / ستانلس ستيل ٣٠٤' },
+        label: { fa: 'جنس متریال', en: 'Material', ar: 'نوع المادة' },
+        value: { fa: 'ورق گالوانیزه درجه‌یک', en: 'Grade-A Galvanized Sheet', ar: 'صاج مجلفن درجة أولى' },
       },
       {
         label: { fa: 'ضخامت ورق', en: 'Sheet Thickness', ar: 'سماكة الصفيحة' },
@@ -414,10 +414,10 @@ export const PRODUCTS: Product[] = [
       },
       {
         label: { fa: 'ابعاد سازگار', en: 'Compatible Tile Sizes', ar: 'المقاسات المتوافقة' },
-        value: { fa: 'سرامیک ۶۰×۱۲۰، ۸۰×۱۶۰ و اسلب پرسلان', en: '60×120, 80×160 & large porcelain slabs', ar: 'سيراميك ٦٠×١٢٠ و٨٠×١٦٠ وألواح البورسلين' },
+        value: { fa: 'سرامیک ۶۰×۱۲۰، ۸۰×۱۶۰ و پرسلان ابعاد بزرگ', en: '60×120, 80×160 & large porcelain tiles', ar: 'سيراميك ٦٠×١٢٠ و٨٠×١٦٠ وبورسلين كبير' },
       },
       {
-        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'التعبئة القياسية' },
+        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
         value: { fa: 'کارتن ۵۰۰ عددی', en: '500 pcs cartons', ar: 'كرتون سعة ٥٠٠ قطعة' },
       },
     ],
@@ -429,7 +429,7 @@ export const PRODUCTS: Product[] = [
     visualId: 'steel-cable-escoopan',
     code: 'ESC-WR-07',
     name: {
-      fa: 'بکسل اسکوپ گالوانیزه اختصاصی اسکوپان',
+      fa: 'بکسل اسکوپ گالوانیزه اسکوپان',
       en: 'ESCOOPAN Galvanized Facade Tie Wire Rope',
       ar: 'كابل ربط الواجهات المجلفن اسكوبان',
     },
@@ -439,17 +439,17 @@ export const PRODUCTS: Product[] = [
       ar: 'كابل فولاذي مجدول مرن ومقاوم للصدأ للتثبيت الإضافي للواجهات',
     },
     materialTags: [
-      { fa: 'مهار تکمیلی سنگ و سرامیک', en: 'Secondary Stone & Slab Tie', ar: 'ربط إضافي للحجر والسيراميك' },
-      { fa: 'بافت فولادی گالوانیزه', en: 'Galvanized Steel Braid', ar: 'جدائل فولاذية مجلفنة' },
+      { fa: 'مهار تکمیلی سنگ و سرامیک', en: 'Secondary Stone & Ceramic Tie', ar: 'ربط إضافي للحجر والسيراميك' },
+      { fa: 'بافت گالوانیزه', en: 'Galvanized Braid', ar: 'جدائل مجلفنة' },
     ],
     summary: {
-      fa: 'سیم بکسل چندرشته‌ای انعطاف‌پذیر عرضه اختصاصی اسکوپان؛ مناسب مهاربندی ثانویه اسکوپ‌ها به شبکه رابیتس و میلگرد شاسی‌کشی در پروژه‌های مرتفع.',
-      en: 'Multi-strand galvanized steel wire rope supplied exclusively under ESCOOPAN standards for secondary anchoring of facade clamps to structural steel subframes.',
-      ar: 'كابل فولاذي مجدول متعدد الخيوط ومطلي بالزنك من اسكوبان، مثالي للربط الثانوي بين المشابك وهيكل التسليح المعدني في الواجهات العالية.',
+      fa: 'سیم بکسل چندرشته‌ای گالوانیزه عرضه کارخانه اسکوپان؛ مناسب مهاربندی ثانویه اسکوپ سنگ و سرامیک به شبکه رابیتس و میلگرد شاسی‌کشی در نماهای مرتفع.',
+      en: 'Multi-strand galvanized wire rope supplied by the ESCOOPAN factory for secondary anchoring of stone and ceramic clamps to structural subframes.',
+      ar: 'كابل مجلفن متعدد الخيوط من مصنع اسكوبان، مثالي للربط الثانوي بين مشابك الحجر والسيراميك وهيكل التسليح المعدني في الواجهات العالية.',
     },
     highlights: [
       {
-        fa: 'تحمل کشش بالا همراه با انعطاف‌پذیری عالی برای گره‌زنی سریع در کارگاه',
+        fa: 'تحمل کشش بالا همراه با انعطاف‌پذیری عالی برای گره‌زنی سریع در اجرا',
         en: 'High tensile strength paired with smooth pliability for fast site tying',
         ar: 'قدرة شد عالية مع مرونة فائقة لسرعة الربط والتنفيذ في الموقع',
       },
@@ -459,19 +459,19 @@ export const PRODUCTS: Product[] = [
         ar: 'طلاء جلفنة متجانس مقاوم للصدأ في الفراغات الرطبة خلف الواجهة',
       },
       {
-        fa: 'عرضه به صورت کلاف‌های منظم جهت مدیریت مصرف پروژه',
-        en: 'Supplied in neat coils for accurate project consumption control',
+        fa: 'عرضه به صورت کلاف‌های منظم جهت مدیریت مصرف مصالح ساختمان',
+        en: 'Supplied in neat coils for accurate material consumption control',
         ar: 'يُورد في لفات منظمة لسهولة ضبط الاستهلاك في الموقع',
       },
     ],
     specs: [
       {
         label: { fa: 'برند و تأمین‌کننده', en: 'Brand / Supplier', ar: 'العلامة التجارية' },
-        value: { fa: 'عرضه اختصاصی اسکوپان', en: 'Exclusive ESCOOPAN Supply', ar: 'توريد حصري من اسكوبان' },
+        value: { fa: 'کارخانه اسکوپان (شهرک صنعتی حاجی‌آباد اراک)', en: 'ESCOOPAN Factory (Hajiabad Industrial Town, Arak)', ar: 'مصنع اسكوبان (المدينة الصناعية حاجي آباد، أراك)' },
       },
       {
         label: { fa: 'ساختار بافت', en: 'Strand Construction', ar: 'بنية الجدائل' },
-        value: { fa: 'فولاد گالوانیزه چندرشته‌ای (۶×۷)', en: 'Multi-strand Galvanized Steel (6×7)', ar: 'فولاذ مجلفن متعدد الجدائل (٦×٧)' },
+        value: { fa: 'بکسل گالوانیزه چندرشته‌ای (۶×۷)', en: 'Multi-strand Galvanized Rope (6×7)', ar: 'كابل مجلفن متعدد الجدائل (٦×٧)' },
       },
       {
         label: { fa: 'قطر استاندارد', en: 'Standard Diameter', ar: 'القطر القياسي' },
@@ -479,10 +479,10 @@ export const PRODUCTS: Product[] = [
       },
       {
         label: { fa: 'کاربرد کلیدی', en: 'Primary Use', ar: 'الاستخدام الرئيسي' },
-        value: { fa: 'اتصال اسکوپ به شاسی فلزی و مهار ثانویه', en: 'Tying facade clamps to steel subframes', ar: 'ربط المشابك بالهيكل المعدني والتثبيت الثانوي' },
+        value: { fa: 'اتصال اسکوپ به شاسی فلزی و مهار ثانویه', en: 'Tying facade clamps to subframes', ar: 'ربط المشابك بالهيكل المعدني والتثبيت الثانوي' },
       },
       {
-        label: { fa: 'واحد عرضه', en: 'Supply Unit', ar: 'وحدة التوريد' },
+        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
         value: { fa: 'کلاف ۱۰۰ و ۲۰۰ متری', en: '100 m & 200 m coils', ar: 'لفات بطول ١٠٠ و٢٠٠ متر' },
       },
     ],
@@ -499,18 +499,18 @@ export const PRODUCTS: Product[] = [
       ar: 'لاصق 123 الصناعي السريع اسكوبان',
     },
     subtitle: {
-      fa: 'چسبندگی فوری و قدرت گیرایی بالا برای فیکس اولیه اسکوپ و قطعات نما',
+      fa: 'چسبندگی فوری و قدرت گیرایی بالا برای فیکس اولیه اسکوپ نما',
       en: 'High-Tack Two-Part Rapid Adhesive for Instant Clamp Positioning',
       ar: 'لاصق ثنائي سريع الجفاف بقوة تثبيت عالية للمشابك وقطع الواجهة',
     },
     materialTags: [
-      { fa: 'سنگ، سرامیک و فلز', en: 'Stone, Ceramic & Metal', ar: 'حجر وسيراميك ومعدن' },
+      { fa: 'سنگ، آجر و سرامیک', en: 'Stone, Brick & Ceramic', ar: 'حجر وآجر وسيراميك' },
       { fa: 'خشک‌شدن فوری', en: 'Instant Cure', ar: 'جفاف فوري' },
     ],
     summary: {
-      fa: 'مجموعه چسب مایع غلیظ و اسپری فعال‌کننده صنعتی اختصاصی اسکوپان؛ ایده‌آل برای فیکس کردن فوری اسکوپ در شیار سنگ و ابزارهای نما پیش از دوغاب‌ریزی.',
-      en: 'High-viscosity cyanoacrylate gel paired with a rapid activator spray under the ESCOOPAN technical line—engineered to tack-fix clamps and stone trims in seconds before grouting.',
-      ar: 'طقم لاصق صناعي عالي اللزوجة مع بخاخ منشط سريع تحت علامة اسكوبان؛ مثالي للتثبيت الفوري للمشابك وحليات الحجر قبل صب المونة.',
+      fa: 'مجموعه چسب مایع غلیظ و اسپری فعال‌کننده صنعتی اسکوپان؛ مناسب فیکس کردن فوری اسکوپ سنگ، آجر و سرامیک در شیار مصالح پیش از دوغاب‌ریزی.',
+      en: 'High-viscosity gel adhesive paired with a rapid activator spray from ESCOOPAN—engineered to tack-fix facade clamps and trims in seconds before grouting.',
+      ar: 'طقم لاصق صناعي عالي اللزوجة مع بخاخ منشط سريع من اسكوبان؛ مثالي للتثبيت الفوري لمشابك الحجر والآجر والسيراميك قبل صب المونة.',
     },
     highlights: [
       {
@@ -524,15 +524,15 @@ export const PRODUCTS: Product[] = [
         ar: 'تثبيت فوري في أقل من ٥ ثوانٍ باستخدام البخاخ المنشط',
       },
       {
-        fa: 'مناسب اتصال موقت و دقیق اسکوپ، ابزارهای رومی و درزهای ظریف',
-        en: 'Ideal for precision clamp tacking, miter joints, and decorative stone trims',
-        ar: 'مثالي للتثبيت الدقيق للمشابك والزوايا المعمارية والزخارف الحجرية',
+        fa: 'مناسب اتصال موقت و دقیق اسکوپ گالوانیزه و ابزارهای نما',
+        en: 'Ideal for precision galvanized clamp tacking and facade trims',
+        ar: 'مثالي للتثبيت الدقيق للمشابك المجلفنة وحليات الواجهة',
       },
     ],
     specs: [
       {
         label: { fa: 'برند و تأمین‌کننده', en: 'Brand / Supplier', ar: 'العلامة التجارية' },
-        value: { fa: 'عرضه اختصاصی اسکوپان', en: 'Exclusive ESCOOPAN Supply', ar: 'توريد حصري من اسكوبان' },
+        value: { fa: 'کارخانه اسکوپان (شهرک صنعتی حاجی‌آباد اراک)', en: 'ESCOOPAN Factory (Hajiabad Industrial Town, Arak)', ar: 'مصنع اسكوبان (المدينة الصناعية حاجي آباد، أراك)' },
       },
       {
         label: { fa: 'حجم مجموعه', en: 'Kit Volume', ar: 'حجم العبوة' },
@@ -544,10 +544,10 @@ export const PRODUCTS: Product[] = [
       },
       {
         label: { fa: 'سطوح سازگار', en: 'Compatible Surfaces', ar: 'الأسطح المتوافقة' },
-        value: { fa: 'سنگ طبیعی، سرامیک، آجر و فلز اسکوپ', en: 'Natural stone, ceramic, brick & steel clamps', ar: 'الحجر الطبيعي والسيراميك والآجر والمعدن' },
+        value: { fa: 'سنگ طبیعی، سرامیک، آجر و ورق گالوانیزه', en: 'Natural stone, ceramic, brick & galvanized clamps', ar: 'الحجر الطبيعي والسيراميك والآجر والصاج المجلفن' },
       },
       {
-        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'التعبئة القياسية' },
+        label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
         value: { fa: 'کارتن ۲۵ و ۵۰ عددی', en: '25 & 50 kit master cartons', ar: 'كرتون سعة ٢٥ و٥٠ طقماً' },
       },
     ],

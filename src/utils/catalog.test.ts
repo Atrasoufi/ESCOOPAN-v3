@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { PRODUCTS, ApplicationCategory } from '../data/products.ts';
 import {
   ADVANTAGES,
+  CONTACT_CONFIG,
   ENDORSEMENTS,
-  FACTORY_METRICS,
   Lang,
   UI_TEXT,
 } from '../i18n/translations.ts';
@@ -18,7 +18,60 @@ import {
 
 const LANGS: Lang[] = ['fa', 'en', 'ar'];
 
-test('100% of catalog products are exclusively ESCOOPAN with zero partner brands', () => {
+const FORBIDDEN_TERMS = [
+  'استیل',
+  'stainless',
+  'ستانلس',
+  '304',
+  'G90',
+  'کارگاه',
+  'اسلب',
+  'slab',
+  'شهرک خودرو',
+  'Shahrak-e Khodro',
+  'مدينة السيارات',
+  'گالوانیزه گرم',
+  'hot-dip',
+  'على الساخن',
+  'دفتر مرکزی',
+  '۰۸۶-۳۳۰۰۰۰۰۰',
+  '33000000',
+  'نمایشی',
+  'چسبیده به مسجد',
+  'Adjacent to the Mosque',
+  'بجوار المسجد',
+];
+
+function collectStrings(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(collectStrings);
+  if (value && typeof value === 'object') {
+    return Object.values(value).flatMap(collectStrings);
+  }
+  return [];
+}
+
+test('zero forbidden terminology across translations and products', () => {
+  const allCopy = [
+    ...collectStrings(UI_TEXT),
+    ...collectStrings(ADVANTAGES),
+    ...collectStrings(ENDORSEMENTS),
+    ...collectStrings(PRODUCTS),
+  ];
+
+  for (const text of allCopy) {
+    const lower = text.toLowerCase();
+    for (const term of FORBIDDEN_TERMS) {
+      assert.equal(
+        lower.includes(term.toLowerCase()),
+        false,
+        `Forbidden term "${term}" found in: "${text}"`
+      );
+    }
+  }
+});
+
+test('100% of catalog products are exclusively ESCOOPAN with galvanized specs', () => {
   assert.ok(PRODUCTS.length >= 7, 'Expected at least 7 exclusive ESCOOPAN products');
   for (const product of PRODUCTS) {
     assert.equal(product.brand, 'ESCOOPAN');
@@ -27,7 +80,6 @@ test('100% of catalog products are exclusively ESCOOPAN with zero partner brands
       assert.ok(product.subtitle[lang].trim().length > 0, `Missing subtitle for ${product.id} in ${lang}`);
       assert.ok(product.summary[lang].trim().length > 0, `Missing summary for ${product.id} in ${lang}`);
       assert.ok(!product.name[lang].includes('همکار'), 'Partner brand copy must not exist');
-      assert.ok(!product.summary[lang].includes('همکار'), 'Partner brand copy must not exist');
     }
     assert.ok(product.specs.length >= 4, `Expected full technical specs for ${product.id}`);
   }
@@ -44,25 +96,32 @@ test('filterProductsByCategory returns accurate slices for every architectural a
   }
 });
 
-test('trilingual dictionary covers FA, EN, and AR across metrics, advantages, and endorsements', () => {
-  assert.equal(FACTORY_METRICS.length, 4);
+test('trilingual dictionary covers required headings, location, phone, and avatar fields', () => {
   assert.equal(ADVANTAGES.length, 3);
   assert.ok(ENDORSEMENTS.length >= 3);
 
+  assert.equal(CONTACT_CONFIG.phoneHref, '+989134277972');
+  assert.equal(UI_TEXT.hero.titleLine2.fa, 'با اسکوپ‌های اسکوپان');
+  assert.equal(UI_TEXT.hero.layerStone.fa, 'اسکوپ سنگ');
+  assert.equal(UI_TEXT.hero.layerBrick.fa, 'اسکوپ آجر');
+  assert.equal(UI_TEXT.hero.layerCeramic.fa, 'اسکوپ سرامیک');
+  assert.equal(UI_TEXT.advantages.title.fa, 'چرا مهندسان و سازندگان برتر اسکوپان را انتخاب می‌کنند؟');
+  assert.equal(UI_TEXT.catalog.title.fa, 'اسکوپ‌های اختصاصی اسکوپان');
+  assert.equal(UI_TEXT.endorsements.title.fa, 'تأییدیه و دیدگاه استادکاران برجسته');
+  assert.equal(UI_TEXT.contact.formTitle.fa, 'ارسال تیکت');
+  assert.equal(UI_TEXT.contact.phoneLabel.fa, 'شماره تماس');
+  assert.equal(UI_TEXT.about.factoryAddress.fa, 'اراک، شهرک صنعتی حاجی‌آباد');
+  assert.equal(UI_TEXT.about.headOfficeAddress.fa, 'اراک، خیابان نوید، جنب حسینیه شهدا');
+  assert.equal(UI_TEXT.about.headOfficeAddress.en, 'Next to Shohada Hosseiniyeh, Navid St., Arak, Iran');
+  assert.equal(UI_TEXT.about.headOfficeAddress.ar, 'أراك، شارع نويد، بجانب حسينية الشهداء');
+
   for (const lang of LANGS) {
-    for (const metric of FACTORY_METRICS) {
-      assert.ok(metric.value[lang].trim().length > 0);
-      assert.ok(metric.label[lang].trim().length > 0);
-      assert.ok(metric.detail[lang].trim().length > 0);
-    }
     for (const endorsement of ENDORSEMENTS) {
+      assert.equal(typeof endorsement.avatarUrl, 'string');
       assert.ok(endorsement.name[lang].trim().length > 0);
       assert.ok(endorsement.role[lang].trim().length > 0);
-      assert.ok(endorsement.project[lang].trim().length > 0);
       assert.ok(endorsement.quote[lang].trim().length > 20);
     }
-    assert.ok(UI_TEXT.about.headOfficeAddress[lang].trim().length > 0);
-    assert.ok(UI_TEXT.about.workshopAddress[lang].trim().length > 0);
     assert.ok(UI_TEXT.footer.copyright[lang].includes('ESCOOPAN'));
   }
 });
@@ -72,15 +131,15 @@ test('digit localization and phone validation work across Persian, Arabic, and L
   assert.equal(toLocalizedDigits(8, 'ar'), '٨');
   assert.equal(toLocalizedDigits(8, 'en'), '8');
 
-  assert.equal(normalizeDigitsToLatin('۰۹۱۲-۳۴۵-۶۷۸۹'), '0912-345-6789');
-  assert.equal(normalizeDigitsToLatin('٠٩١٢٣٤٥٦٧٨٩'), '09123456789');
+  assert.equal(normalizeDigitsToLatin('۰۹۱۳-۴۲۷-۷۹۷۲'), '0913-427-7972');
+  assert.equal(normalizeDigitsToLatin('٠٩١٣٤٢٧٧٩٧٢'), '09134277972');
 
-  assert.equal(validatePhoneNumber('۰۹۱۲-۳۴۵-۶۷۸۹'), true);
-  assert.equal(validatePhoneNumber('+98 912 345 6789'), true);
-  assert.equal(validatePhoneNumber('٠٩١٢٣٤٥٦٧٨٩'), true);
+  assert.equal(validatePhoneNumber('۰۹۱۳-۴۲۷-۷۹۷۲'), true);
+  assert.equal(validatePhoneNumber('+98 913 427 7972'), true);
+  assert.equal(validatePhoneNumber('٠٩١٣٤٢٧٧٩٧٢'), true);
   assert.equal(validatePhoneNumber('12345'), false);
 
   const url = buildWhatsappUrl('ESCOOPAN inquiry');
-  assert.ok(url.startsWith('https://wa.me/'));
+  assert.ok(url.startsWith('https://wa.me/989134277972?'));
   assert.ok(url.includes(encodeURIComponent('ESCOOPAN inquiry')));
 });

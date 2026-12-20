@@ -1,11 +1,57 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BadgeCheck, Building2, Quote, ShieldCheck } from 'lucide-react';
-import { ENDORSEMENTS, Lang, UI_TEXT, t } from '../i18n/translations';
+import { ENDORSEMENTS, EndorsementItem, Lang, UI_TEXT, t } from '../i18n/translations';
 import { Reveal } from './Reveal';
 import { TiltGlowCard } from './TiltGlowCard';
 
 interface EndorsementsSectionProps {
   lang: Lang;
+}
+
+function CraftsmanAvatar({ item, lang }: { item: EndorsementItem; lang: Lang }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const isAmber = item.accent === 'amber';
+  const showImage = Boolean(item.avatarUrl && item.avatarUrl.trim() && !imgFailed);
+
+  const englishInitials = item.name.en
+    .replace(/^(Master|Eng\.|Arch\.)\s*/i, '')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
+  const avatarText = lang === 'en' ? englishInitials : item.initials;
+
+  return (
+    <div
+      className={`relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 p-0.5 shadow-lg ${
+        isAmber
+          ? 'border-amber-400/55 bg-gradient-to-br from-amber-500/25 via-orange-600/20 to-slate-900 shadow-amber-500/15'
+          : 'border-cyan-400/55 bg-gradient-to-br from-cyan-500/25 via-sky-600/20 to-slate-900 shadow-cyan-500/15'
+      }`}
+    >
+      {showImage ? (
+        <img
+          src={item.avatarUrl}
+          alt={t(item.name, lang)}
+          onError={() => setImgFailed(true)}
+          className="h-full w-full rounded-full object-cover"
+          loading="lazy"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className={`flex h-full w-full items-center justify-center rounded-full text-sm font-black tracking-tight ${
+            isAmber
+              ? 'bg-slate-950/70 text-amber-200'
+              : 'bg-slate-950/70 text-cyan-200'
+          }`}
+        >
+          {avatarText}
+        </span>
+      )}
+    </div>
+  );
 }
 
 export function EndorsementsSection({ lang }: EndorsementsSectionProps) {
@@ -35,31 +81,15 @@ export function EndorsementsSection({ lang }: EndorsementsSectionProps) {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {ENDORSEMENTS.map((item, idx) => {
             const isAmber = item.accent === 'amber';
-            const englishInitials = item.name.en
-              .replace(/^(Eng\.|Arch\.)\s*/i, '')
-              .split(/\s+/)
-              .slice(0, 2)
-              .map((w) => w[0])
-              .join('')
-              .toUpperCase();
-            const avatarText = lang === 'en' ? englishInitials : item.initials;
 
             return (
               <Reveal key={item.id} delayMs={idx * 80} className="h-full">
                 <TiltGlowCard className="h-full" innerClassName="flex flex-col justify-between p-6 sm:p-7">
                   <div>
-                    {/* Top Engineer Header & Verified Seal */}
+                    {/* Top Craftsman Header & Verified Seal */}
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="flex items-center gap-3.5">
-                        <div
-                          className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border text-base font-black shadow-lg ${
-                            isAmber
-                              ? 'border-amber-400/40 bg-gradient-to-br from-amber-500/25 via-orange-600/20 to-slate-900 text-amber-200 shadow-amber-500/15'
-                              : 'border-cyan-400/40 bg-gradient-to-br from-cyan-500/25 via-sky-600/20 to-slate-900 text-cyan-200 shadow-cyan-500/15'
-                          }`}
-                        >
-                          {avatarText}
-                        </div>
+                        <CraftsmanAvatar item={item} lang={lang} />
                         <div>
                           <h3 className="text-base font-extrabold text-white sm:text-lg">
                             {t(item.name, lang)}

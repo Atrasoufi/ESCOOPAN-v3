@@ -23,10 +23,10 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
 
   const whatsappUrl = buildWhatsappUrl(
     lang === 'en'
-      ? 'Hello ESCOOPAN team, I would like technical advice on facade clamps.'
+      ? 'Hello ESCOOPAN team, I would like technical advice on galvanized facade clamps.'
       : lang === 'ar'
-      ? 'مرحباً فريق اسكوبان، أرغب في استشارة فنية حول مشابك الواجهات.'
-      : 'سلام، برای مشاوره فنی محصولات اختصاصی اسکوپان تماس می‌گیرم.'
+      ? 'مرحباً فريق اسكوبان، أرغب في استشارة فنية حول مشابك الواجهات المجلفنة.'
+      : 'سلام، برای مشاوره فنی خرید اسکوپ گالوانیزه اسکوپان تماس می‌گیرم.'
   );
 
   return (
