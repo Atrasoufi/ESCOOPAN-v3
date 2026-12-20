@@ -161,6 +161,7 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-controls="mobile-navigation"
               aria-label={t(UI_TEXT.nav.menuAria, lang)}
               aria-expanded={mobileMenuOpen}
               className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 transition hover:border-amber-400 hover:text-white lg:hidden sm:h-10 sm:w-10"
@@ -172,6 +173,9 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
 
         {/* Mobile Slide-Down Drawer */}
         <div
+          id="mobile-navigation"
+          inert={!mobileMenuOpen}
+          aria-hidden={!mobileMenuOpen}
           className={`grid overflow-hidden transition-all duration-300 lg:hidden ${
             mobileMenuOpen ? 'grid-rows-[1fr] border-t border-slate-800/80' : 'grid-rows-[0fr]'
           }`}

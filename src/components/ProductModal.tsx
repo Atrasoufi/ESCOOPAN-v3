@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Award, CheckCircle2, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
 import { Product } from '../data/products';
 import { CONTACT_CONFIG, Lang, UI_TEXT, t } from '../i18n/translations';
@@ -12,10 +12,41 @@ interface ProductModalProps {
 }
 
 export function ProductModal({ lang, product, onClose }: ProductModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
     if (!product) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const dialog = dialogRef.current;
+    const getFocusable = () => Array.from(
+      dialog?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      ) ?? []
+    );
+    (getFocusable()[0] ?? dialog)?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') onCloseRef.current();
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -23,8 +54,9 @@ export function ProductModal({ lang, product, onClose }: ProductModalProps) {
     return () => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      if (previouslyFocused?.isConnected) previouslyFocused.focus();
     };
-  }, [product, onClose]);
+  }, [product]);
 
   if (!product) return null;
 
@@ -40,6 +72,8 @@ export function ProductModal({ lang, product, onClose }: ProductModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
+      ref={dialogRef}
+      tabIndex={-1}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
     >
       <div

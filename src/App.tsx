@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AdvantagesSection } from './components/AdvantagesSection';
 import { CatalogSection } from './components/CatalogSection';
@@ -27,7 +26,6 @@ function loadInitialLang(): Lang {
 export default function App() {
   const [lang, setLang] = useState<Lang>(loadInitialLang);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const meta = LANG_META[lang];
@@ -40,16 +38,6 @@ export default function App() {
       // ignore storage errors
     }
   }, [lang]);
-
-  useEffect(() => {
-    if (!toastMessage) return;
-    const timer = window.setTimeout(() => setToastMessage(null), 4200);
-    return () => window.clearTimeout(timer);
-  }, [toastMessage]);
-
-  const handleNotify = useCallback((message: string) => {
-    setToastMessage(message);
-  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#050811] text-slate-100">
@@ -75,7 +63,7 @@ export default function App() {
         <CatalogSection lang={lang} onSelectProduct={setSelectedProduct} />
         <EndorsementsSection lang={lang} />
         <AboutSection lang={lang} />
-        <ContactFooterSection lang={lang} onNotify={handleNotify} />
+        <ContactFooterSection lang={lang} />
       </main>
 
       <ProductModal
@@ -84,17 +72,6 @@ export default function App() {
         onClose={() => setSelectedProduct(null)}
       />
 
-      {/* Toast Confirmation Notification */}
-      {toastMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-5 end-5 z-50 flex max-w-sm items-center gap-3 rounded-2xl border border-amber-400/50 bg-[#0B1224]/95 px-4 py-3.5 text-sm font-bold text-slate-100 shadow-[0_14px_36px_rgba(0,0,0,0.65)] backdrop-blur-xl"
-        >
-          <CheckCircle2 className="h-5 w-5 shrink-0 text-amber-400" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
     </div>
   );
 }

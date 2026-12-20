@@ -38,6 +38,7 @@ export const LANG_META: Record<Lang, { dir: 'rtl' | 'ltr'; shortLabel: string; n
 };
 
 export const CONTACT_CONFIG = {
+  // TODO: Replace these placeholder contact details with verified production numbers.
   phoneHref: '+988633000000',
   phoneDisplay: {
     fa: '۰۸۶-۳۳۰۰۰۰۰۰',
@@ -589,6 +590,16 @@ export const UI_TEXT = {
       fa: 'شماره تماس واردشده معتبر نیست. لطفاً حداقل ۱۰ رقم معتبر وارد کنید.',
       en: 'Invalid phone number. Please enter at least 10 valid digits.',
       ar: 'رقم الهاتف غير صالح. يرجى إدخال ١٠ أرقام صحيحة على الأقل.',
+    },
+    errorNotConfigured: {
+      fa: 'این فرم نمایشی است و پیام شما ارسال نشد. لطفاً از راه‌های تماس مستقیم استفاده کنید.',
+      en: 'This is a demo form; your message was not sent. Please use the direct contact options.',
+      ar: 'هذا نموذج تجريبي؛ لم تُرسل رسالتك. يرجى استخدام وسائل الاتصال المباشر.',
+    },
+    formDemoNotice: {
+      fa: 'فرم نمایشی است؛ پیام‌ها در این صفحه ارسال یا ذخیره نمی‌شوند.',
+      en: 'Demo form: messages are not sent or stored from this page.',
+      ar: 'نموذج تجريبي: لا يتم إرسال الرسائل أو حفظها من هذه الصفحة.',
     },
     successTitle: {
       fa: 'پیام شما با موفقیت ثبت شد',

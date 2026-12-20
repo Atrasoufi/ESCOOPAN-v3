@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  CheckCircle2,
   Clock,
   Factory,
   MapPin,
@@ -15,16 +14,14 @@ import { TiltGlowCard } from './TiltGlowCard';
 
 interface ContactFooterSectionProps {
   lang: Lang;
-  onNotify: (message: string) => void;
 }
 
-export function ContactFooterSection({ lang, onNotify }: ContactFooterSectionProps) {
+export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [cityProject, setCityProject] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
 
   const whatsappHref = buildWhatsappUrl(
     lang === 'en'
@@ -48,12 +45,7 @@ export function ContactFooterSection({ lang, onNotify }: ContactFooterSectionPro
       return;
     }
 
-    setSubmitted(true);
-    setName('');
-    setPhone('');
-    setCityProject('');
-    setMessage('');
-    onNotify(t(UI_TEXT.contact.toastSuccess, lang));
+    setError(t(UI_TEXT.contact.errorNotConfigured, lang));
   };
 
   const quickLinks = [
@@ -181,23 +173,6 @@ export function ContactFooterSection({ lang, onNotify }: ContactFooterSectionPro
                     {t(UI_TEXT.contact.formTitle, lang)}
                   </h3>
 
-                  {submitted && (
-                    <div
-                      role="status"
-                      className="mt-4 flex items-start gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/12 p-4 text-emerald-200"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
-                      <div>
-                        <p className="text-sm font-extrabold">
-                          {t(UI_TEXT.contact.successTitle, lang)}
-                        </p>
-                        <p className="mt-1 text-xs text-emerald-100/90">
-                          {t(UI_TEXT.contact.successBody, lang)}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
                   {error && (
                     <div
                       role="alert"
@@ -208,6 +183,9 @@ export function ContactFooterSection({ lang, onNotify }: ContactFooterSectionPro
                   )}
 
                   <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+                    <p className="text-xs leading-relaxed text-amber-200" role="note">
+                      {t(UI_TEXT.contact.formDemoNotice, lang)}
+                    </p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label
@@ -221,10 +199,7 @@ export function ContactFooterSection({ lang, onNotify }: ContactFooterSectionPro
                           type="text"
                           required
                           value={name}
-                          onChange={(e) => {
-                            setName(e.target.value);
-                            if (submitted) setSubmitted(false);
-                          }}
+                          onChange={(e) => setName(e.target.value)}
                           placeholder={t(UI_TEXT.contact.fieldNamePlaceholder, lang)}
                           className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
                         />
@@ -243,10 +218,7 @@ export function ContactFooterSection({ lang, onNotify }: ContactFooterSectionPro
                           required
                           dir="ltr"
                           value={phone}
-                          onChange={(e) => {
-                            setPhone(e.target.value);
-                            if (submitted) setSubmitted(false);
-                          }}
+                          onChange={(e) => setPhone(e.target.value)}
                           placeholder={t(UI_TEXT.contact.fieldPhonePlaceholder, lang)}
                           className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-start text-sm text-white placeholder-slate-500 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
                         />
@@ -264,10 +236,7 @@ export function ContactFooterSection({ lang, onNotify }: ContactFooterSectionPro
                         id="contact-city"
                         type="text"
                         value={cityProject}
-                        onChange={(e) => {
-                          setCityProject(e.target.value);
-                          if (submitted) setSubmitted(false);
-                        }}
+                        onChange={(e) => setCityProject(e.target.value)}
                         placeholder={t(UI_TEXT.contact.fieldCityPlaceholder, lang)}
                         className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
                       />
@@ -285,10 +254,7 @@ export function ContactFooterSection({ lang, onNotify }: ContactFooterSectionPro
                         rows={4}
                         required
                         value={message}
-                        onChange={(e) => {
-                          setMessage(e.target.value);
-                          if (submitted) setSubmitted(false);
-                        }}
+                        onChange={(e) => setMessage(e.target.value)}
                         placeholder={t(UI_TEXT.contact.fieldMessagePlaceholder, lang)}
                         className="w-full resize-none rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
                       />
