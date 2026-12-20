@@ -44,10 +44,12 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
           <div className="hidden shrink-0 items-center gap-4 md:flex">
             <a
               href={`tel:${CONTACT_CONFIG.phoneHref}`}
+              dir="ltr"
+              aria-label={`${t(UI_TEXT.contact.phoneLabel, lang)}: ${t(CONTACT_CONFIG.phoneDisplay, lang)}`}
               className="inline-flex items-center gap-1.5 font-semibold text-slate-200 transition hover:text-amber-300"
             >
               <Phone className="h-3.5 w-3.5 text-amber-400" />
-              <span dir="ltr">{t(CONTACT_CONFIG.phoneDisplay, lang)}</span>
+              <span>{t(CONTACT_CONFIG.phoneDisplay, lang)}</span>
             </a>
             <a
               href={whatsappUrl}
@@ -196,6 +198,8 @@ export function Navbar({ lang, onChangeLang }: NavbarProps) {
               <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-800/80 pt-3">
                 <a
                   href={`tel:${CONTACT_CONFIG.phoneHref}`}
+                  dir="ltr"
+                  aria-label={`${t(UI_TEXT.contact.phoneLabel, lang)}: ${t(CONTACT_CONFIG.phoneDisplay, lang)}`}
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-bold text-slate-200"
                 >
                   <Phone className="h-4 w-4 text-amber-400" />

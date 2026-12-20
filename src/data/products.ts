@@ -24,6 +24,7 @@ export interface Product {
   visualId: ProductVisualId;
   code: string;
   name: LocalizedText;
+  badge?: LocalizedText;
   subtitle: LocalizedText;
   materialTags: LocalizedText[];
   summary: LocalizedText;
@@ -39,10 +40,11 @@ export const PRODUCTS: Product[] = [
     visualId: 'butterfly-escoopan',
     code: 'ESC-BF-01',
     name: {
-      fa: 'اسکوپ پروانه‌ای سنگ نما اسکوپان',
-      en: 'ESCOOPAN Butterfly Stone Clamp',
-      ar: 'مشبك الفراشة لحجر الواجهات اسكوبان',
+      fa: 'اسکوپ همه‌کاره اسکوپان',
+      en: 'ESCOOPAN All-Purpose Clamp',
+      ar: 'مشبك متعدد الاستخدامات من اسكوبان',
     },
+    badge: { fa: '۳ بعدی', en: '3D', ar: 'ثلاثي الأبعاد' },
     subtitle: {
       fa: 'تولید کارخانه اراک • ورق گالوانیزه درجه‌یک',
       en: 'Arak Factory Production • Grade-A Galvanized Sheet',
@@ -158,7 +160,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         label: { fa: 'بسته‌بندی کارخانه', en: 'Factory Packaging', ar: 'تعبئة المصنع' },
-        value: { fa: 'بسته‌های ۲۵۰ و ۵۰۰ عددی', en: '250 & 500 pcs reinforced boxes', ar: 'عبوات مقواة سعة ٢٥٠ و٥٠٠ قطعة' },
+        value: { fa: 'بسته‌های ۲۵۰ و ۵۰۰ عددی', en: '250 & 500 pcs cartons', ar: 'عبوات سعة ٢٥٠ و٥٠٠ قطعة' },
       },
     ],
   },
@@ -183,15 +185,15 @@ export const PRODUCTS: Product[] = [
       { fa: 'نمای برج و لابی', en: 'High-Rise & Lobby', ar: 'واجهات الأبراج والمداخل' },
     ],
     summary: {
-      fa: 'اسکوپ فوق‌سنگین اسکوپان با ریب تقویتی مرکزی و قفل دوگانه؛ مناسب خرید اسکوپ گالوانیزه برای سنگ‌های ابعاد بزرگ، ستون‌ها و نماهای کلاسیک و مدرن مرتفع.',
-      en: 'Heavy-duty galvanized clamp featuring a central stiffening rib and dual locking lugs, built to evenly distribute dead loads for large facade stones and towers.',
-      ar: 'مشبك فائق التحمل من اسكوبان مع ضلع تقوية مركزي وقفل مزدوج لتوزيع وزن الأحجار الكبيرة والسميكة بأمان تام في الواجهات العالية.',
+      fa: 'اسکوپ سنگین اسکوپان با ساختار مرکزی و قفل دوگانه؛ مناسب سنگ‌های بزرگ، ستون‌ها و نماهای کلاسیک و مدرن مرتفع.',
+      en: 'ESCOOPAN heavy-duty galvanized clamp with a central profile and dual locking lugs for large facade stones, columns, and high-rise buildings.',
+      ar: 'مشبك اسكوبان عالي التحمل ببنية مركزية وقفل مزدوج، مناسب للأحجار الكبيرة والأعمدة والواجهات المرتفعة.',
     },
     highlights: [
       {
-        fa: 'ریب تقویتی پرس‌شده جهت حذف خمش زیر بار سنگ‌های نمای سنگین',
-        en: 'Stamped central reinforcement rib prevents deflection under heavy stone loads',
-        ar: 'ضلع تقوية مركزي مكبوس يمنع الانحناء تحت وزن الأحجار الثقيلة',
+        fa: 'ساختار مرکزی برای توزیع مناسب بار سنگ‌های نما',
+        en: 'Central profile supports balanced load distribution for facade stones',
+        ar: 'بنية مركزية تساعد على توزيع أحمال أحجار الواجهات',
       },
       {
         fa: 'پوشش مقاوم ورق گالوانیزه مناسب اقلیم‌های مرطوب و ساحلی',
@@ -215,7 +217,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         label: { fa: 'ضخامت ورق', en: 'Sheet Thickness', ar: 'سماكة الصفيحة' },
-        value: { fa: '۱.۲۵ تا ۱.۵ میلی‌متر مهندسی', en: '1.25 – 1.5 mm Reinforced', ar: '١.٢٥ إلى ١.٥ ملم مقواة' },
+        value: { fa: '۱.۲۵ تا ۱.۵ میلی‌متر', en: '1.25 – 1.5 mm', ar: '١.٢٥ إلى ١.٥ ملم' },
       },
       {
         label: { fa: 'نوع مهار', en: 'Anchoring System', ar: 'نظام التثبيت' },
@@ -326,7 +328,7 @@ export const PRODUCTS: Product[] = [
       {
         fa: 'سرعت اجرای بسیار بالا در شیارهای استاندارد آجر نسوز و نما',
         en: 'Ultra-fast snap-fit installation in standard factory brick slots',
-        ar: 'سرعة تركيب عالية جداً بتثبيت مباشر في شقوق الآجر القياسية',
+        ar: 'سرعة تركيب عالية في شقوق الآجر القياسية',
       },
       {
         fa: 'حلقه‌ی مرکزی برای درگیری عمیق و مطمئن با ملات پشت‌کار',

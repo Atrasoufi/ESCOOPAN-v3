@@ -308,7 +308,7 @@ export const UI_TEXT = {
       en: '3D Facade Stone, Brick & Ceramic Clamp Assembly',
       ar: 'عرض ثلاثي الأبعاد لمشابك الحجر والآجر والسيراميك اسكوبان',
     },
-    showcaseTabButterfly: { fa: 'اسکوپ پروانه‌ای', en: 'Butterfly Clamp', ar: 'مشبك الفراشة' },
+    showcaseTabButterfly: { fa: 'اسکوپ همه‌کاره', en: 'All-Purpose Clamp', ar: 'مشبك متعدد الاستخدامات' },
     showcaseTabZ: { fa: 'اسکوپ Z مهندسی', en: 'Engineered Z-Clamp', ar: 'مشبك Z الهندسي' },
     showcaseTabLinear: { fa: 'اسکوپ خطی آجر', en: 'Linear Brick Clamp', ar: 'المشبك الخطي للآجر' },
     pill1: { fa: 'ورق گالوانیزه', en: 'Galvanized Sheet', ar: 'صاج مجلفن' },
@@ -317,6 +317,7 @@ export const UI_TEXT = {
     layerStone: { fa: 'اسکوپ سنگ', en: 'Stone Clamp', ar: 'مشبك الحجر' },
     layerBrick: { fa: 'اسکوپ آجر', en: 'Brick Clamp', ar: 'مشبك الآجر' },
     layerCeramic: { fa: 'اسکوپ سرامیک', en: 'Ceramic Clamp', ar: 'مشبك السيراميك' },
+    product3dBadge: { fa: '۳ بعدی', en: '3D', ar: 'ثلاثي الأبعاد' },
   },
   advantages: {
     eyebrow: {
@@ -380,9 +381,9 @@ export const UI_TEXT = {
     highlightsTitle: { fa: 'مزایای کلیدی اجرایی', en: 'Key Installation Advantages', ar: 'أبرز المزايا التنفيذية' },
     compatibleTitle: { fa: 'مصالح و کاربردهای سازگار', en: 'Compatible Facade Materials', ar: 'المواد والتطبيقات المتوافقة' },
     consultationNote: {
-      fa: 'برای دریافت کاتالوگ فنی، استعلام قیمت خرید اسکوپ گالوانیزه و مشاوره با واحد فروش کارخانه اسکوپان در تماس باشید.',
-      en: 'Contact the ESCOOPAN Arak factory sales desk for technical datasheets, galvanized clamp pricing, and dispatch scheduling.',
-      ar: 'تواصل مع وحدة المبيعات في مصنع اسكوبان بأراك للحصول على المواصفات الفنية وأسعار المشابك المجلفنة ومواعيد الشحن.',
+      fa: 'برای دریافت اطلاعات فنی و مشاوره درباره هماهنگی ارسال، با واحد فروش کارخانه اسکوپان در تماس باشید.',
+      en: 'Contact the ESCOOPAN Arak factory sales desk for technical guidance and dispatch coordination.',
+      ar: 'تواصل مع وحدة المبيعات في مصنع اسكوبان بأراك للاستشارات الفنية وتنسيق الشحن.',
     },
     whatsappConsultBtn: {
       fa: 'مشاوره فنی در واتساپ',
@@ -395,9 +396,9 @@ export const UI_TEXT = {
       ar: 'اتصال بمبيعات المصنع',
     },
     whatsappPrefillPrefix: {
-      fa: 'سلام، برای دریافت مشخصات فنی و خرید محصول «{product}» از کارخانه اسکوپان تماس می‌گیرم.',
-      en: 'Hello ESCOOPAN team, I would like technical specs and pricing for "{product}".',
-      ar: 'مرحباً فريق اسكوبان، أرغب في الحصول على المواصفات الفنية والسعر لمنتج "{product}".',
+      fa: 'سلام، برای دریافت اطلاعات فنی و هماهنگی ارسال محصول «{product}» از کارخانه اسکوپان پیام می‌دهم.',
+      en: 'Hello ESCOOPAN team, I would like technical guidance and dispatch coordination for "{product}".',
+      ar: 'مرحباً فريق اسكوبان، أود الاستفسار الفني وتنسيق شحن منتج "{product}".',
     },
   },
   endorsements: {
@@ -532,6 +533,11 @@ export const UI_TEXT = {
       fa: 'تیکت شما با موفقیت برای واحد فروش کارخانه اسکوپان ثبت شد.',
       en: 'Your ticket has been registered with the ESCOOPAN factory desk.',
       ar: 'تم تسجيل تذكرتك بنجاح لدى وحدة مبيعات مصنع اسكوبان.',
+    },
+    formFallbackNotice: {
+      fa: 'برای پیگیری سریع درخواست، از تماس یا واتساپ استفاده کنید.',
+      en: 'For a quick response, please contact us by phone or WhatsApp.',
+      ar: 'للحصول على رد سريع، يرجى التواصل هاتفياً أو عبر واتساب.',
     },
   },
   footer: {

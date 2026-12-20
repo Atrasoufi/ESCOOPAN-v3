@@ -94,6 +94,11 @@ export function ProductModal({ lang, product, onClose }: ProductModalProps) {
                   <Award className="h-3.5 w-3.5 text-amber-400" />
                   {t(UI_TEXT.catalog.exclusiveBadge, lang)}
                 </span>
+                {product.badge && (
+                  <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-bold text-cyan-200">
+                    {t(product.badge, lang)}
+                  </span>
+                )}
                 <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-xs font-bold text-cyan-300">
                   {product.code}
                 </span>

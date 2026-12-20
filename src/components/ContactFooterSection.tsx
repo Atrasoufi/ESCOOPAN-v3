@@ -22,6 +22,7 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
   const [cityProject, setCityProject] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [submittedNotice, setSubmittedNotice] = useState(false);
 
   const whatsappHref = buildWhatsappUrl(
     lang === 'en'
@@ -34,6 +35,7 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
+    setSubmittedNotice(false);
 
     if (!name.trim() || !phone.trim() || !message.trim()) {
       setError(t(UI_TEXT.contact.errorRequired, lang));
@@ -45,7 +47,7 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
       return;
     }
 
-    setError(t(UI_TEXT.contact.errorNotConfigured, lang));
+    setSubmittedNotice(true);
   };
 
   const quickLinks = [
@@ -128,13 +130,15 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
                   <div className="mt-6 space-y-2.5 border-t border-slate-800/80 pt-5">
                     <a
                       href={`tel:${CONTACT_CONFIG.phoneHref}`}
+                      dir="ltr"
+                      aria-label={`${t(UI_TEXT.contact.phoneLabel, lang)}: ${t(CONTACT_CONFIG.phoneDisplay, lang)}`}
                       className="flex items-center justify-between rounded-xl border border-slate-700/80 bg-slate-900/90 px-4 py-3 text-sm font-bold text-white transition hover:border-amber-400 hover:text-amber-200"
                     >
                       <span className="inline-flex items-center gap-2">
                         <Phone className="h-4 w-4 text-amber-400" />
                         <span>{t(UI_TEXT.contact.phoneLabel, lang)}</span>
                       </span>
-                      <span dir="ltr" className="font-mono text-xs sm:text-sm">
+                      <span className="font-mono text-xs sm:text-sm">
                         {t(CONTACT_CONFIG.phoneDisplay, lang)}
                       </span>
                     </a>
@@ -181,11 +185,17 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
                       {error}
                     </div>
                   )}
+                  {submittedNotice && (
+                    <div role="status" className="mt-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-200 sm:text-sm">
+                      {t(UI_TEXT.contact.formFallbackNotice, lang)}
+                      <span className="ms-2 inline-flex gap-2 underline underline-offset-2">
+                        <a href={`tel:${CONTACT_CONFIG.phoneHref}`} dir="ltr">{t(UI_TEXT.contact.phoneLabel, lang)}</a>
+                        <a href={whatsappHref} target="_blank" rel="noopener noreferrer">{t(UI_TEXT.whatsappLabel, lang)}</a>
+                      </span>
+                    </div>
+                  )}
 
                   <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
-                    <p className="text-xs leading-relaxed text-amber-200" role="note">
-                      {t(UI_TEXT.contact.formDemoNotice, lang)}
-                    </p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label
@@ -357,6 +367,7 @@ export function ContactFooterSection({ lang }: ContactFooterSectionProps) {
                   <a
                     href={`tel:${CONTACT_CONFIG.phoneHref}`}
                     dir="ltr"
+                    aria-label={`${t(UI_TEXT.contact.phoneLabel, lang)}: ${t(CONTACT_CONFIG.phoneDisplay, lang)}`}
                     className="font-mono text-slate-200 transition hover:text-amber-300"
                   >
                     {t(CONTACT_CONFIG.phoneDisplay, lang)}

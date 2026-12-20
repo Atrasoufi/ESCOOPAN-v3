@@ -33,6 +33,18 @@ const FORBIDDEN_TERMS = [
   'گالوانیزه گرم',
   'hot-dip',
   'على الساخن',
+  'تقویت‌شده',
+  'reinforced',
+  'reinforcement',
+  'مقواة',
+  'مباشر',
+  'stainless',
+  'workshop',
+  'ورشة',
+  'slab',
+  'pricing',
+  'أسعار',
+  'السعر',
   'دفتر مرکزی',
   '۰۸۶-۳۳۰۰۰۰۰۰',
   '33000000',
@@ -105,6 +117,12 @@ test('trilingual dictionary covers required headings, location, phone, and avata
   assert.equal(UI_TEXT.hero.layerStone.fa, 'اسکوپ سنگ');
   assert.equal(UI_TEXT.hero.layerBrick.fa, 'اسکوپ آجر');
   assert.equal(UI_TEXT.hero.layerCeramic.fa, 'اسکوپ سرامیک');
+  assert.equal(UI_TEXT.hero.showcaseTabButterfly.fa, 'اسکوپ همه‌کاره');
+  assert.equal(UI_TEXT.hero.showcaseTabButterfly.en, 'All-Purpose Clamp');
+  assert.equal(UI_TEXT.hero.showcaseTabButterfly.ar, 'مشبك متعدد الاستخدامات');
+  assert.equal(PRODUCTS[0].badge?.fa, '۳ بعدی');
+  assert.equal(PRODUCTS[0].badge?.en, '3D');
+  assert.equal(PRODUCTS[0].badge?.ar, 'ثلاثي الأبعاد');
   assert.equal(UI_TEXT.advantages.title.fa, 'چرا مهندسان و سازندگان برتر اسکوپان را انتخاب می‌کنند؟');
   assert.equal(UI_TEXT.catalog.title.fa, 'اسکوپ‌های اختصاصی اسکوپان');
   assert.equal(UI_TEXT.endorsements.title.fa, 'تأییدیه و دیدگاه استادکاران برجسته');

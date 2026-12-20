@@ -60,7 +60,6 @@ export function CatalogSection({ lang, onSelectProduct }: CatalogSectionProps) {
         {/* Application Filter Tabs */}
         <Reveal delayMs={80}>
           <div
-            role="tablist"
             aria-label={t(UI_TEXT.catalog.title, lang)}
             className="mt-8 flex flex-wrap items-center gap-2.5 rounded-2xl border border-slate-800/80 bg-slate-900/55 p-2.5 backdrop-blur-md"
           >
@@ -71,8 +70,7 @@ export function CatalogSection({ lang, onSelectProduct }: CatalogSectionProps) {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
                   onClick={() => setActiveCategory(category)}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm ${
                     isSelected
@@ -134,6 +132,11 @@ export function CatalogSection({ lang, onSelectProduct }: CatalogSectionProps) {
                   <p className="mt-1 text-xs font-medium text-cyan-300/90">
                     {t(product.subtitle, lang)}
                   </p>
+                  {product.badge && (
+                    <span className="mt-2 inline-flex w-fit rounded-md border border-cyan-400/35 bg-cyan-400/10 px-2 py-0.5 text-[11px] font-bold text-cyan-200">
+                      {t(product.badge, lang)}
+                    </span>
+                  )}
                   <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-slate-300">
                     {t(product.summary, lang)}
                   </p>
